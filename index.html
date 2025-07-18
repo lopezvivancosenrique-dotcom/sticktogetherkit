@@ -448,8 +448,14 @@
     <section id="producto" style="background: white;">
         <h2 class="section-title">¿Qué Incluye el Kit?</h2>
         <div class="product-content">
-            <div>
-                <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=600&h=400&fit=crop" alt="Kit Completo" class="product-image">
+            <div style="position: relative; overflow: hidden;">
+                <div class="carousel-container" style="display: flex; transition: transform 0.5s ease;">
+                    <img src="producto1.jpeg" alt="Kit Completo" class="product-image" style="flex-shrink: 0;">
+                    <img src="producto2.jpeg" alt="Contenido del Kit" class="product-image" style="flex-shrink: 0;">
+                    <img src="producto3.jpeg" alt="Kit Abierto" class="product-image" style="flex-shrink: 0;">
+                </div>
+                <button class="carousel-btn prev" onclick="moveSlide(-1)" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: white; border: none; padding: 0.5rem 1rem; border-radius: 50%; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.2);">❮</button>
+                <button class="carousel-btn next" onclick="moveSlide(1)" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: white; border: none; padding: 0.5rem 1rem; border-radius: 50%; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.2);">❯</button>
             </div>
             <div>
                 <ul class="product-features">
@@ -501,22 +507,40 @@
         <p style="text-align: center; margin-bottom: 2rem;">Creaciones reales de nuestros clientes</p>
         <div class="gallery-grid">
             <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1556909114-44e3e70034e2?w=300&h=200&fit=crop" alt="Creación 1">
+                <img src="/images/1.jpeg" alt="Creación 1">
             </div>
             <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=300&h=200&fit=crop" alt="Creación 2">
+                <img src="/images/2.jpeg" alt="Creación 2">
             </div>
             <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1609205807107-454f1c9d3743?w=300&h=200&fit=crop" alt="Creación 3">
+                <img src="/images/3.jpeg" alt="Creación 3">
             </div>
             <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=200&fit=crop" alt="Creación 4">
+                <img src="/images/4.jpeg" alt="Creación 4">
             </div>
             <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1514621166532-aa7eb1a3a2f4?w=300&h=200&fit=crop" alt="Creación 5">
+                <img src="/images/5.jpeg" alt="Creación 5">
             </div>
             <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1545558014-8692077e9b5c?w=300&h=200&fit=crop" alt="Creación 6">
+                <img src="/images/6.jpeg" alt="Creación 6">
+            </div>
+            <div class="gallery-item">
+                <img src="/images/7.jpeg" alt="Creación 7">
+            </div>
+            <div class="gallery-item">
+                <img src="/images/8.jpeg" alt="Creación 8">
+            </div>
+            <div class="gallery-item">
+                <img src="/images/9.jpeg" alt="Creación 9">
+            </div>
+            <div class="gallery-item">
+                <img src="/images/10.jpeg" alt="Creación 10">
+            </div>
+            <div class="gallery-item">
+                <img src="/images/11.jpeg" alt="Creación 11">
+            </div>
+            <div class="gallery-item">
+                <img src="/images/12.jpeg" alt="Creación 12">
             </div>
         </div>
     </section>
@@ -677,6 +701,7 @@
     <script>
         let quantity = 1;
         const unitPrice = 24.99;
+        let currentSlide = 0;
 
         function toggleFAQ(element) {
             const parent = element.parentElement;
@@ -704,6 +729,21 @@
             document.getElementById('subtotal').textContent = subtotal + '€';
             document.getElementById('total').textContent = subtotal + '€';
         }
+
+        function moveSlide(direction) {
+            const slides = document.querySelectorAll('.carousel-container img');
+            const totalSlides = slides.length;
+            
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            
+            const carousel = document.querySelector('.carousel-container');
+            carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        // Auto-rotar carrusel cada 4 segundos
+        setInterval(() => moveSlide(1), 4000);
 
         function validateForm() {
             const requiredFields = ['nombre', 'email', 'direccion', 'codigoPostal', 'ciudad'];
