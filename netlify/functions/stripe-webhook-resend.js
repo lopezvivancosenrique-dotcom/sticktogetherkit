@@ -50,7 +50,7 @@ exports.handler = async (event, context) => {
 
       // Email para el cliente
       const { data: customerEmailData, error: customerError } = await resend.emails.send({
-        from: 'Mi Tienda <noreply@tudominio.com>', // Cambia tudominio.com
+        from: 'Mi Tienda <noreply@sticktogetherkit.com>', // Cambia tudominio.com
         to: customerEmail,
         subject: '¡Gracias por tu compra!',
         html: `
@@ -76,7 +76,7 @@ exports.handler = async (event, context) => {
 
       // Email para el encargado de paquetería
       const { data: warehouseEmailData, error: warehouseError } = await resend.emails.send({
-        from: 'Sistema <pedidos@tudominio.com>', // Cambia tudominio.com
+        from: 'Sistema <noreply@sticktogetherkit.com>', // Cambia tudominio.com
         to: process.env.WAREHOUSE_EMAIL,
         subject: `Nuevo pedido - ${session.id}`,
         html: `
