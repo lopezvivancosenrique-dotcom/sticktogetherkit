@@ -1,5 +1,3 @@
-const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
-
 exports.handler = async (event, context) => {
   // Configurar CORS
   const headers = {
@@ -26,8 +24,32 @@ exports.handler = async (event, context) => {
     };
   }
 
+  // Verificar que las variables de entorno existan
+  if (!process.env.STRIPE_SECRET_KEY) {
+    console.error('STRIPE_SECRET_KEY no está configurada');
+    return {
+      statusCode: 500,
+      headers,
+      body: JSON.stringify({ 
+        error: 'Configuración del servidor incorrecta. Por favor, contacta al administrador.' 
+      })
+    };
+  }
+
+  // Inicializar Stripe con la clave secreta
+  const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+
   try {
     const { priceId } = JSON.parse(event.body);
+
+    // Validar que se recibió un priceId
+    if (!priceId) {
+      return {
+        statusCode: 400,
+        headers,
+        body: JSON.stringify({ error: 'Price ID es requerido' })
+      };
+    }
 
     // Crear sesión de Stripe Checkout
     const session = await stripe.checkout.sessions.create({
@@ -44,8 +66,8 @@ exports.handler = async (event, context) => {
         },
       ],
       mode: 'payment',
-      success_url: `${process.env.URL}/success.html?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.URL}/`,
+      success_url: `${process.env.URL || 'https://sticktogetherkit.com'}/success.html?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${process.env.URL || 'https://sticktogetherkit.com'}/`,
       
       // Información del cliente
       billing_address_collection: 'required',
@@ -69,11 +91,41 @@ exports.handler = async (event, context) => {
       // Configuración adicional
       locale: 'es', // Español
       
+      // Permitir códigos promocionales
+      allow_promotion_codes: true,
+      
+      // Configurar información de envío
+      shipping_options: [
+        {
+          shipping_rate_data: {
+            type: 'fixed_amount',
+            fixed_amount: {
+              amount: 0,
+              currency: 'eur',
+            },
+            display_name: 'Envío Gratis',
+            delivery_estimate: {
+              minimum: {
+                unit: 'business_day',
+                value: 5,
+              },
+              maximum: {
+                unit: 'business_day',
+                value: 7,
+              },
+            },
+          },
+        },
+      ],
+      
       // Metadata para información interna
       metadata: {
-        tipo_envio: 'estandar' // Solo tenemos un tipo de envío
+        tipo_envio: 'estandar',
+        producto: 'stick_together_kit'
       }
     });
+
+    console.log('Sesión creada:', session.id);
 
     return {
       statusCode: 200,
@@ -81,11 +133,13 @@ exports.handler = async (event, context) => {
       body: JSON.stringify({ sessionId: session.id })
     };
   } catch (error) {
-    console.error('Error:', error);
+    console.error('Error creando sesión de Stripe:', error);
     return {
       statusCode: 500,
       headers,
-      body: JSON.stringify({ error: error.message })
+      body: JSON.stringify({ 
+        error: error.message || 'Error al procesar el pago' 
+      })
     };
   }
 };
