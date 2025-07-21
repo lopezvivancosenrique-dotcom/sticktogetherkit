@@ -269,6 +269,14 @@
             }
         }
 
+        @media (max-width: 768px) {
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                max-width: 400px;
+            }
+        }
+
         .benefit-card {
             text-align: center;
             padding: 2rem 1.5rem;
@@ -973,6 +981,27 @@
             .product-content { grid-template-columns: 1fr; }
             .price { font-size: 2.5rem; }
             .shipping-info { gap: 1rem; }
+            
+            /* Hero section adjustments for mobile */
+            .hero {
+                padding: 5rem 1rem 3rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .benefit-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .benefit-icon {
+                font-size: 3rem;
+            }
+            
+            .tagline {
+                font-size: 1.5rem;
+            }
         }
 
         /* Decorative elements */
