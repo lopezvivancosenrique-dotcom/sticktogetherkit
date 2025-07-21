@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stick Together - Kit Creativo para Parejas</title>
-    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Caveat:wght@400;600;700&family=Patrick+Hand&family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://js.stripe.com/v3/"></script>
     <style>
         * {
@@ -15,11 +15,15 @@
 
         :root {
             --primary: #FFB6C1;
+            --primary-dark: #FF8FA3;
             --secondary: #D4A574;
+            --secondary-light: #E5C29F;
             --dark: #8B6F47;
             --cream: #FFF8E7;
+            --cream-light: #FFFEF9;
             --success: #86C232;
             --white: #FFFFFF;
+            --shadow: rgba(139, 111, 71, 0.1);
         }
 
         body {
@@ -27,6 +31,23 @@
             background-color: var(--cream);
             color: var(--dark);
             line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, var(--primary) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, var(--secondary) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, var(--success) 0%, transparent 50%);
+            opacity: 0.03;
+            z-index: -1;
         }
 
         /* Navigation */
@@ -34,10 +55,12 @@
             position: fixed;
             top: 0;
             width: 100%;
-            background: var(--white);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
             padding: 1rem 2rem;
             z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 20px var(--shadow);
+            transition: all 0.3s ease;
         }
 
         nav ul {
@@ -51,13 +74,37 @@
         nav a {
             color: var(--dark);
             text-decoration: none;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             font-weight: 600;
-            transition: color 0.3s ease;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--primary);
+            opacity: 0;
+            border-radius: 20px;
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+            z-index: -1;
+        }
+
+        nav a:hover::before {
+            opacity: 0.2;
+            transform: scale(1);
         }
 
         nav a:hover {
-            color: var(--primary);
+            color: var(--primary-dark);
+            transform: translateY(-2px);
         }
 
         /* Sections */
@@ -65,8 +112,10 @@
             padding: 4rem 2rem;
             max-width: 1200px;
             margin: 0 auto;
+            position: relative;
         }
 
+        /* Hero/Benefits Section */
         .hero {
             padding-top: 8rem;
             text-align: center;
@@ -74,46 +123,412 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            opacity: 0.1;
+            transform: translate(-50%, -50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
         }
 
         .logo {
             font-family: 'Caveat', cursive;
+            font-size: clamp(4rem, 8vw, 6rem);
+            color: var(--dark);
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 0px var(--primary);
+            animation: wobble 2s ease-in-out infinite;
+            position: relative;
+            display: inline-block;
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        .tagline {
+            font-family: 'Amatic SC', cursive;
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-family: 'Caveat', cursive;
+            font-size: 3rem;
+            text-align: center;
+            color: var(--dark);
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        /* Benefits Grid */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid transparent;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, var(--primary), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            transform: rotate(45deg);
+        }
+
+        .benefit-card:hover::before {
+            opacity: 0.1;
+            animation: shimmer 0.5s ease;
+        }
+
+        @keyframes shimmer {
+            0% { transform: rotate(45deg) translateX(-100%); }
+            100% { transform: rotate(45deg) translateX(100%); }
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px) rotate(1deg);
+            box-shadow: 0 20px 40px var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .benefit-icon {
             font-size: 4rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+            animation-delay: calc(var(--i) * 0.2s);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .benefit-card h3 {
+            font-family: 'Kalam', cursive;
+            font-size: 1.5rem;
             color: var(--dark);
             margin-bottom: 1rem;
         }
 
-        .tagline {
-            font-size: 1.5rem;
+        .benefit-card p {
+            font-size: 1.1rem;
+            color: var(--dark);
+            opacity: 0.8;
+        }
+
+        /* Product Section */
+        #producto {
+            background: linear-gradient(to bottom, white, var(--cream-light));
+            border-radius: 50px 50px 0 0;
+            margin-top: -50px;
+            padding-top: 6rem;
+            box-shadow: 0 -10px 30px var(--shadow);
+        }
+
+        .product-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .carousel-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px var(--shadow);
+            background: white;
+            padding: 10px;
+        }
+
+        .carousel-container {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .product-image {
+            width: 100%;
+            flex-shrink: 0;
+            border-radius: 15px;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--white);
+            border: 2px solid var(--primary);
+            padding: 0.8rem 1.2rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
             color: var(--primary);
-            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .carousel-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-btn.prev { left: 15px; }
+        .carousel-btn.next { right: 15px; }
+
+        .product-features {
+            list-style: none;
+        }
+
+        .product-features li {
+            margin-bottom: 1.2rem;
+            padding-left: 2.5rem;
+            position: relative;
+            font-size: 1.15rem;
+            color: var(--dark);
+            transition: all 0.3s ease;
+        }
+
+        .product-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.8rem;
+            animation: check-bounce 0.5s ease;
+            animation-delay: calc(var(--i) * 0.1s);
+        }
+
+        @keyframes check-bounce {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .product-features li:hover {
+            transform: translateX(10px);
+            color: var(--primary-dark);
+        }
+
+        .product-info {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--cream);
+            border-radius: 20px;
+            border: 2px dashed var(--secondary);
+        }
+
+        /* Para quién es / Para quién no es */
+        .comparison-section {
+            background: white;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .comparison-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            opacity: 0.05;
+            border-radius: 50%;
+        }
+
+        .comparison-section::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: var(--secondary);
+            opacity: 0.05;
+            border-radius: 50%;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .comparison-card {
+            padding: 2.5rem;
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .comparison-card.yes {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border: 3px solid var(--success);
+        }
+
+        .comparison-card.no {
+            background: linear-gradient(135deg, #ffebee, #ffcdd2);
+            border: 3px solid #ef5350;
+        }
+
+        .comparison-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+
+        .comparison-card h3 {
+            font-family: 'Kalam', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .comparison-card ul {
+            list-style: none;
+        }
+
+        .comparison-card li {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1.05rem;
+        }
+
+        .comparison-card li::before {
+            position: absolute;
+            left: 0;
+            font-size: 1.3rem;
+        }
+
+        .comparison-card.yes li::before {
+            content: '✓';
+            color: var(--success);
+        }
+
+        .comparison-card.no li::before {
+            content: '✗';
+            color: #ef5350;
+        }
+
+        /* Hero/Landing (comprar) */
+        #inicio {
+            text-align: center;
+            padding: 6rem 2rem;
+            background: linear-gradient(to bottom, var(--cream-light), white);
+            position: relative;
         }
 
         .price {
-            font-size: 2.5rem;
+            font-size: 3.5rem;
             color: var(--success);
             font-weight: bold;
             margin-bottom: 2rem;
+            font-family: 'Kalam', cursive;
+            text-shadow: 2px 2px 0px rgba(134, 194, 50, 0.2);
+            animation: price-bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes price-bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
         }
 
         .btn {
             display: inline-block;
-            padding: 1rem 2.5rem;
-            background: var(--primary);
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white;
             text-decoration: none;
-            border-radius: 30px;
-            font-size: 1.2rem;
+            border-radius: 50px;
+            font-size: 1.3rem;
             font-weight: 700;
             transition: all 0.3s ease;
             cursor: pointer;
             border: none;
-            font-family: inherit;
+            font-family: 'Kalam', cursive;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
         }
 
         .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateY(-3px) rotate(1deg);
+            box-shadow: 0 15px 40px rgba(255, 182, 193, 0.7);
         }
 
         .btn:disabled {
@@ -125,7 +540,7 @@
         .btn-secondary {
             background: transparent;
             color: var(--dark);
-            border: 2px solid var(--dark);
+            border: 3px solid var(--dark);
         }
 
         .btn-secondary:hover {
@@ -133,68 +548,27 @@
             color: white;
         }
 
-        .section-title {
-            font-family: 'Caveat', cursive;
-            font-size: 2.5rem;
-            text-align: center;
-            color: var(--dark);
-            margin-bottom: 3rem;
-        }
-
-        /* Product Section */
-        .product-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        .shipping-info {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
             gap: 3rem;
+            flex-wrap: wrap;
+            font-size: 1.1rem;
+        }
+
+        .shipping-info span {
+            display: flex;
             align-items: center;
-        }
-
-        .product-image {
-            width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-
-        .product-features {
-            list-style: none;
-        }
-
-        .product-features li {
-            margin-bottom: 1rem;
-            padding-left: 2rem;
-            position: relative;
-        }
-
-        .product-features li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: var(--success);
-            font-weight: bold;
-            font-size: 1.5rem;
-        }
-
-        /* Benefits */
-        .benefits-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .benefit-card {
-            text-align: center;
-            padding: 2rem;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-
-        .benefit-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
+            gap: 0.5rem;
         }
 
         /* Gallery */
+        #galeria {
+            background: white;
+            position: relative;
+        }
+
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -204,53 +578,201 @@
         .gallery-item {
             background: white;
             padding: 0.5rem;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 8px 20px var(--shadow);
             transform: rotate(-2deg);
-            transition: transform 0.3s ease;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
         }
 
         .gallery-item:nth-child(even) {
             transform: rotate(2deg);
         }
 
+        .gallery-item:nth-child(3n) {
+            transform: rotate(-3deg);
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 2px dashed var(--primary);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: 5px;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
         .gallery-item:hover {
-            transform: rotate(0) scale(1.05);
+            transform: rotate(0) scale(1.1);
+            z-index: 10;
+            box-shadow: 0 15px 40px var(--shadow);
         }
 
         .gallery-item img {
             width: 100%;
-            height: 150px;
+            height: 180px;
             object-fit: cover;
+            border-radius: 5px;
         }
 
         /* FAQ */
+        #faq {
+            background: linear-gradient(to bottom, var(--cream-light), white);
+            position: relative;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
         .faq-item {
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
             background: white;
-            border-radius: 10px;
+            border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .faq-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
         }
 
         .faq-question {
-            padding: 1.5rem;
+            padding: 1.8rem;
             cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            font-family: 'Kalam', cursive;
+        }
+
+        .faq-item.active .faq-question {
+            background: var(--primary);
+            color: white;
+        }
+
+        .faq-question span {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question span {
+            transform: rotate(45deg);
         }
 
         .faq-answer {
-            padding: 0 1.5rem;
+            padding: 0 1.8rem;
             max-height: 0;
             overflow: hidden;
             transition: all 0.3s ease;
+            font-size: 1.1rem;
         }
 
         .faq-item.active .faq-answer {
-            padding: 0 1.5rem 1.5rem;
+            padding: 0 1.8rem 1.8rem;
             max-height: 200px;
+        }
+
+        /* CTA Final */
+        .cta {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.05) 10px,
+                rgba(255, 255, 255, 0.05) 20px
+            );
+            animation: stripe-move 20s linear infinite;
+        }
+
+        @keyframes stripe-move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(28px, 28px); }
+        }
+
+        .cta h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+            opacity: 0.95;
+        }
+
+        .cta .btn {
+            background: white;
+            color: var(--primary-dark);
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta .btn:hover {
+            background: var(--cream);
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: #f8f9fa;
+            padding: 1.5rem 0;
+            text-align: center;
+            border-top: 1px solid #e9ecef;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        footer p {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        footer a {
+            color: #495057;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--primary);
         }
 
         /* Loading spinner */
@@ -273,10 +795,11 @@
             color: #e53e3e;
             text-align: center;
             margin-top: 1rem;
-            padding: 0.5rem;
+            padding: 0.8rem;
             background: #fff5f5;
-            border-radius: 5px;
+            border-radius: 10px;
             display: none;
+            border: 2px solid #feb2b2;
         }
 
         /* Responsive */
@@ -285,6 +808,34 @@
             nav ul { gap: 1rem; }
             nav a { font-size: 1rem; }
             .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+            .comparison-grid { grid-template-columns: 1fr; }
+            .product-content { grid-template-columns: 1fr; }
+            .price { font-size: 2.5rem; }
+            .shipping-info { gap: 1rem; }
+        }
+
+        /* Decorative elements */
+        .decoration {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.1;
+        }
+
+        .decoration-heart {
+            color: var(--primary);
+            font-size: 2rem;
+            animation: float-decoration 10s ease-in-out infinite;
+        }
+
+        .decoration-star {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            animation: float-decoration 12s ease-in-out infinite reverse;
+        }
+
+        @keyframes float-decoration {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
         }
     </style>
 </head>
@@ -300,29 +851,32 @@
         </ul>
     </nav>
 
-    <!-- Por Qué Nuestro Producto (ahora primero) -->
+    <!-- Por Qué Nuestro Producto (Benefits) -->
     <section id="beneficios" class="hero">
+        <div class="decoration decoration-heart" style="top: 10%; left: 5%;">💕</div>
+        <div class="decoration decoration-star" style="top: 20%; right: 10%;">✨</div>
+        <div class="decoration decoration-heart" style="bottom: 15%; left: 10%;">💝</div>
         <div>
             <h1 class="logo">Stick Together</h1>
             <p class="tagline">Kit Creativo para Parejas</p>
-            <h2 class="section-title" style="margin-top: 2rem;">¿Por Qué Stick Together?</h2>
-            <div class="benefits-grid" style="max-width: 900px; margin: 0 auto;">
-                <div class="benefit-card">
+            <h2 class="section-title" style="margin-top: 3rem;">¿Por Qué Stick Together?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card" style="--i: 0;">
                     <div class="benefit-icon">💑</div>
                     <h3>Conexión Real</h3>
                     <p>Fortalece tu relación con actividades diseñadas para crear vínculos profundos</p>
                 </div>
-                <div class="benefit-card">
+                <div class="benefit-card" style="--i: 1;">
                     <div class="benefit-icon">📵</div>
                     <h3>Sin Pantallas</h3>
                     <p>Desconecta del mundo digital y reconecta con lo que realmente importa</p>
                 </div>
-                <div class="benefit-card">
+                <div class="benefit-card" style="--i: 2;">
                     <div class="benefit-icon">😊</div>
                     <h3>Diversión Garantizada</h3>
                     <p>Risas, creatividad y momentos inolvidables en cada sesión</p>
                 </div>
-                <div class="benefit-card">
+                <div class="benefit-card" style="--i: 3;">
                     <div class="benefit-icon">🎁</div>
                     <h3>Regalo Perfecto</h3>
                     <p>Ideal para aniversarios, San Valentín o cualquier ocasión especial</p>
@@ -332,104 +886,83 @@
     </section>
 
     <!-- Qué Incluye -->
-    <section id="producto" style="background: white;">
+    <section id="producto">
         <h2 class="section-title">¿Qué Incluye el Kit?</h2>
         <div class="product-content">
-            <div style="position: relative; overflow: hidden;">
-                <div class="carousel-container" style="display: flex; transition: transform 0.5s ease;">
-                    <img src="producto1.jpeg" alt="Kit Completo" class="product-image" style="flex-shrink: 0;">
-                    <img src="producto2.jpeg" alt="Contenido del Kit" class="product-image" style="flex-shrink: 0;">
-                    <img src="producto3.jpeg" alt="Kit Abierto" class="product-image" style="flex-shrink: 0;">
+            <div class="carousel-wrapper">
+                <div class="carousel-container">
+                    <img src="producto1.jpeg" alt="Kit Completo" class="product-image">
+                    <img src="producto2.jpeg" alt="Contenido del Kit" class="product-image">
+                    <img src="producto3.jpeg" alt="Kit Abierto" class="product-image">
                 </div>
-                <button class="carousel-btn prev" onclick="moveSlide(-1)" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: white; border: none; padding: 0.5rem 1rem; border-radius: 50%; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.2);">❮</button>
-                <button class="carousel-btn next" onclick="moveSlide(1)" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: white; border: none; padding: 0.5rem 1rem; border-radius: 50%; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.2);">❯</button>
+                <button class="carousel-btn prev" onclick="moveSlide(-1)">❮</button>
+                <button class="carousel-btn next" onclick="moveSlide(1)">❯</button>
             </div>
             <div>
                 <ul class="product-features">
-                    <li>6 colores de plastilina premium de alta calidad</li>
-                    <li>10 cartas con retos creativos para parejas</li>
-                    <li>Set completo de herramientas para moldear</li>
-                    <li>Caja craft perfecta para regalo</li>
-                    <li>Guía de actividades y acceso a comunidad online</li>
-                    <li>Materiales 100% seguros y no tóxicos</li>
+                    <li style="--i: 0;">6 colores de plastilina premium de alta calidad</li>
+                    <li style="--i: 1;">10 cartas con retos creativos para parejas</li>
+                    <li style="--i: 2;">Set completo de herramientas para moldear</li>
+                    <li style="--i: 3;">Caja craft perfecta para regalo</li>
+                    <li style="--i: 4;">Guía de actividades y acceso a comunidad online</li>
+                    <li style="--i: 5;">Materiales 100% seguros y no tóxicos</li>
                 </ul>
-                <p style="margin-top: 2rem;">
+                <div class="product-info">
                     <strong>⏱️ Duración:</strong> 3 sesiones de 45-90 minutos<br>
                     <strong>👥 Para:</strong> Parejas que buscan conectar sin pantallas
-                </p>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Para quién es / Para quién no es -->
-    <section style="background: white; padding: 4rem 2rem;">
+    <section class="comparison-section">
         <h2 class="section-title">¿Es Stick Together para ti?</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; max-width: 1000px; margin: 0 auto;">
-            <div style="background: #e8f5e9; padding: 2rem; border-radius: 20px;">
-                <h3 style="color: var(--success); font-size: 1.5rem; margin-bottom: 1.5rem; text-align: center;">✓ Para quién ES Stick Together</h3>
-                <ul style="list-style: none;">
-                    <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative;">
-                        <span style="position: absolute; left: 0; color: var(--success); font-size: 1.2rem;">✓</span>
-                        Para personas inquietas y creativas que buscan nuevas experiencias
-                    </li>
-                    <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative;">
-                        <span style="position: absolute; left: 0; color: var(--success); font-size: 1.2rem;">✓</span>
-                        Para parejas que quieren conectar con el mundo real y entre ellos
-                    </li>
-                    <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative;">
-                        <span style="position: absolute; left: 0; color: var(--success); font-size: 1.2rem;">✓</span>
-                        Para quienes les apetece charlar, reír y disfrutar de un rato en compañía
-                    </li>
-                    <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative;">
-                        <span style="position: absolute; left: 0; color: var(--success); font-size: 1.2rem;">✓</span>
-                        Para parejas que valoran los momentos de calidad sin distracciones digitales
-                    </li>
+        <div class="comparison-grid">
+            <div class="comparison-card yes">
+                <h3>✓ Para quién ES Stick Together</h3>
+                <ul>
+                    <li>Para personas inquietas y creativas que buscan nuevas experiencias</li>
+                    <li>Para parejas que quieren conectar con el mundo real y entre ellos</li>
+                    <li>Para quienes les apetece charlar, reír y disfrutar de un rato en compañía</li>
+                    <li>Para parejas que valoran los momentos de calidad sin distracciones digitales</li>
                 </ul>
             </div>
-            <div style="background: #ffebee; padding: 2rem; border-radius: 20px;">
-                <h3 style="color: #d32f2f; font-size: 1.5rem; margin-bottom: 1.5rem; text-align: center;">✗ Para quién NO es Stick Together</h3>
-                <ul style="list-style: none;">
-                    <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative;">
-                        <span style="position: absolute; left: 0; color: #d32f2f; font-size: 1.2rem;">✗</span>
-                        Para parejas que prefieren distraerse con redes sociales o tablets
-                    </li>
-                    <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative;">
-                        <span style="position: absolute; left: 0; color: #d32f2f; font-size: 1.2rem;">✗</span>
-                        Para personas que prefieren seguir inmersos en el mundo virtual
-                    </li>
-                    <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative;">
-                        <span style="position: absolute; left: 0; color: #d32f2f; font-size: 1.2rem;">✗</span>
-                        Para quienes buscan entretenimiento pasivo sin participación activa
-                    </li>
-                    <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative;">
-                        <span style="position: absolute; left: 0; color: #d32f2f; font-size: 1.2rem;">✗</span>
-                        Para parejas que no disfrutan de actividades manuales o creativas
-                    </li>
+            <div class="comparison-card no">
+                <h3>✗ Para quién NO es Stick Together</h3>
+                <ul>
+                    <li>Para parejas que prefieren distraerse con redes sociales o tablets</li>
+                    <li>Para personas que prefieren seguir inmersos en el mundo virtual</li>
+                    <li>Para quienes buscan entretenimiento pasivo sin participación activa</li>
+                    <li>Para parejas que no disfrutan de actividades manuales o creativas</li>
                 </ul>
             </div>
         </div>
     </section>
 
-    <!-- Hero/Landing (ahora después de beneficios) -->
-    <section id="inicio" style="text-align: center; padding: 6rem 2rem;">
+    <!-- Hero/Landing (comprar) -->
+    <section id="inicio">
+        <div class="decoration decoration-star" style="top: 20%; left: 10%;">⭐</div>
+        <div class="decoration decoration-heart" style="bottom: 20%; right: 15%;">💖</div>
         <div>
             <h2 class="section-title">Reconecta con tu pareja a través de la creatividad</h2>
-            <p style="font-size: 1.2rem; margin-bottom: 2rem;">
+            <p style="font-size: 1.3rem; margin-bottom: 2rem;">
                 Sin pantallas, solo diversión y conexión real.
             </p>
             <p class="price">24,99€</p>
             <button id="checkout-button" class="btn">Comprar Ahora</button>
             <div id="error-message" class="error-message"></div>
-            <div style="margin-top: 2rem;">
-                <span>🚚 Envío Gratis</span> | <span>🔒 Pago Seguro con Stripe</span>
+            <div class="shipping-info">
+                <span>🚚 Envío Gratis</span>
+                <span>🔒 Pago Seguro con Stripe</span>
             </div>
         </div>
     </section>
 
     <!-- Galería Inspiración -->
-    <section id="galeria" style="background: white;">
+    <section id="galeria">
         <h2 class="section-title">Galería de Inspiración</h2>
-        <p style="text-align: center; margin-bottom: 2rem;">Imagenes para que te inspires en tu cita</p>
+        <p style="text-align: center; margin-bottom: 2rem; font-size: 1.2rem;">Imágenes para que te inspires en tu cita</p>
         <div class="gallery-grid">
             <div class="gallery-item">
                 <img src="/images/1.jpeg" alt="Creación 1">
@@ -506,7 +1039,7 @@
     <!-- FAQ -->
     <section id="faq">
         <h2 class="section-title">Preguntas Frecuentes</h2>
-        <div style="max-width: 800px; margin: 0 auto;">
+        <div class="faq-container">
             <div class="faq-item">
                 <div class="faq-question" onclick="toggleFAQ(this)">
                     ¿Cuánto dura el contenido del kit?
@@ -547,25 +1080,21 @@
     </section>
 
     <!-- CTA Final -->
-    <section style="text-align: center; background: var(--primary); color: white;">
-        <h2 style="font-size: 2rem; margin-bottom: 1rem;">¿Listo para Reconectar?</h2>
-        <p style="font-size: 1.2rem; margin-bottom: 2rem;">
-            Únete a miles de parejas que ya están disfrutando de Stick Together
-        </p>
-        <button class="btn" style="background: white; color: var(--dark);" id="checkout-button-bottom">
+    <section class="cta">
+        <h2>¿Listo para Reconectar?</h2>
+        <p>Únete a miles de parejas que ya están disfrutando de Stick Together</p>
+        <button class="btn" id="checkout-button-bottom">
             Comprar Ahora - 24,99€
         </button>
     </section>
 
-    <!-- Footer Lukitun -->
-    <footer style="background: #f8f9fa; padding: 1.5rem 0; text-align: center; border-top: 1px solid #e9ecef; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-        <p style="color: #6c757d; font-size: 0.9rem; margin: 0;">
-            Made and powered by <a href="https://lukitun.xyz" target="_blank" style="color: #495057; text-decoration: none; font-weight: 600; transition: color 0.3s ease;">Lukitun</a>
-        </p>
+    <!-- Footer -->
+    <footer>
+        <p>Made and powered by <a href="https://lukitun.xyz" target="_blank">Lukitun</a></p>
     </footer>
 
     <script>
-        // Configurar Stripe - REEMPLAZA CON TU CLAVE PÚBLICA
+        // Configurar Stripe
         const stripe = Stripe('pk_live_51RmGOzIu6qPP0HtuazeoPRVapvYmROFAczx5j5RDulHRaQYT0jWtzpd28seUdstO2jGapVSvUxrFgHnAK6eKfam900h0snDZor');
         
         let currentSlide = 0;
@@ -573,8 +1102,6 @@
         function toggleFAQ(element) {
             const parent = element.parentElement;
             parent.classList.toggle('active');
-            const icon = element.querySelector('span');
-            icon.textContent = parent.classList.contains('active') ? '−' : '+';
         }
 
         function moveSlide(direction) {
@@ -610,7 +1137,7 @@
                         'Content-Type': 'application/json',
                     },
                     body: JSON.stringify({
-                        priceId: 'price_1RmGe2Iu6qPP0Htur11KivWX' // REEMPLAZA CON TU PRICE ID
+                        priceId: 'price_1RmGe2Iu6qPP0Htur11KivWX'
                     })
                 });
                 
@@ -653,6 +1180,29 @@
                     });
                 }
             });
+        });
+
+        // Animación de aparición al scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar elementos
+        document.querySelectorAll('.benefit-card, .gallery-item, .faq-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
         });
     </script>
 </body>
