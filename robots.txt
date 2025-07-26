@@ -1,0 +1,49 @@
+# Robots.txt para Stick Together Kit
+# https://sticktogetherkit.com
+
+# Permitir acceso a todos los bots de búsqueda
+User-agent: *
+Allow: /
+
+# Bloquear páginas que no deben ser indexadas
+Disallow: /success
+Disallow: /success.html
+Disallow: /.netlify/
+Disallow: /admin/
+
+# Permitir acceso específico a imágenes
+Allow: /images/
+Allow: /*.jpeg$
+Allow: /*.jpg$
+Allow: /*.png$
+Allow: /*.webp$
+
+# Bots de búsqueda principales
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Slurp
+Allow: /
+Crawl-delay: 1
+
+User-agent: DuckDuckBot
+Allow: /
+Crawl-delay: 1
+
+# Bloquear bots maliciosos conocidos
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+# Sitemap
+Sitemap: https://sticktogetherkit.com/sitemap.xml
