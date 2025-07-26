@@ -100,6 +100,13 @@
             line-height: 1.6;
             overflow-x: hidden;
             position: relative;
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        html {
+            overflow-x: hidden;
+            width: 100%;
         }
 
         /* Creative background pattern */
@@ -1044,34 +1051,266 @@
 
         /* Responsive */
         @media (max-width: 768px) {
-            .logo { font-size: 3rem; }
-            nav ul { gap: 1rem; }
-            nav a { font-size: 1rem; }
-            .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-            .comparison-grid { grid-template-columns: 1fr; }
-            .product-content { grid-template-columns: 1fr; }
-            .price { font-size: 2.5rem; }
-            .shipping-info { gap: 1rem; }
+            /* Prevent horizontal scroll */
+            * {
+                max-width: 100vw !important;
+            }
             
-            /* Hero section adjustments for mobile */
+            body, html {
+                overflow-x: hidden !important;
+                width: 100% !important;
+            }
+            
+            /* Navigation adjustments */
+            nav {
+                padding: 0.8rem 1rem;
+            }
+            
+            nav ul {
+                gap: 0.5rem;
+                padding: 0;
+            }
+            
+            nav a {
+                font-size: 0.9rem;
+                padding: 0.4rem 0.6rem;
+            }
+            
+            /* Section adjustments */
+            section {
+                padding: 3rem 1rem;
+                width: 100%;
+            }
+            
+            /* Hero adjustments */
             .hero {
                 padding: 5rem 1rem 3rem;
+                min-height: auto;
+            }
+            
+            .hero > div {
+                width: 100%;
+            }
+            
+            .logo {
+                font-size: 3rem;
+                text-shadow: 2px 2px 0px var(--primary);
+            }
+            
+            .tagline {
+                font-size: 1.5rem;
+                margin-bottom: 2rem;
             }
             
             .section-title {
                 font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+            
+            /* Benefits grid mobile */
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                max-width: 100%;
+                padding: 0 1rem;
             }
             
             .benefit-card {
-                padding: 2rem 1.5rem;
+                padding: 1.5rem;
+                margin: 0 auto;
+                max-width: 350px;
+                width: 100%;
             }
             
             .benefit-icon {
                 font-size: 3rem;
             }
             
-            .tagline {
+            .benefit-card h3 {
+                font-size: 1.2rem;
+            }
+            
+            .benefit-card p {
+                font-size: 0.95rem;
+            }
+            
+            /* Product section mobile */
+            #producto {
+                padding-top: 4rem;
+                border-radius: 30px 30px 0 0;
+            }
+            
+            .product-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .carousel-wrapper {
+                margin: 0 auto;
+                max-width: 100%;
+            }
+            
+            .product-features {
+                padding: 0;
+            }
+            
+            .product-features li {
+                font-size: 1rem;
+                padding-left: 2rem;
+            }
+            
+            .product-info {
+                padding: 1rem;
+                margin: 1rem 0;
+            }
+            
+            /* Comparison section mobile */
+            .comparison-section {
+                padding: 3rem 1rem;
+            }
+            
+            .comparison-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .comparison-card {
+                padding: 1.5rem;
+                max-width: 100%;
+            }
+            
+            .comparison-card h3 {
                 font-size: 1.5rem;
+            }
+            
+            .comparison-card li {
+                font-size: 0.95rem;
+                padding-left: 1.5rem;
+            }
+            
+            /* Buy section mobile */
+            #inicio {
+                padding: 3rem 1rem;
+            }
+            
+            #inicio p {
+                font-size: 1.1rem !important;
+            }
+            
+            .price {
+                font-size: 2.5rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .btn {
+                font-size: 1.1rem;
+                padding: 1rem 2rem;
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .shipping-info {
+                gap: 1rem;
+                flex-direction: column;
+            }
+            
+            .shipping-info span {
+                font-size: 1rem;
+            }
+            
+            /* Gallery mobile */
+            #galeria {
+                padding: 3rem 1rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+                max-width: 100%;
+            }
+            
+            .gallery-item {
+                margin: 0;
+            }
+            
+            .gallery-item img {
+                height: 150px;
+            }
+            
+            /* FAQ mobile */
+            #faq {
+                padding: 3rem 1rem;
+            }
+            
+            .faq-container {
+                padding: 0;
+            }
+            
+            .faq-item {
+                margin-bottom: 1rem;
+            }
+            
+            .faq-question {
+                padding: 1.2rem;
+                font-size: 1rem;
+            }
+            
+            .faq-answer {
+                font-size: 0.95rem;
+            }
+            
+            /* CTA mobile */
+            .cta {
+                padding: 3rem 1rem;
+            }
+            
+            .cta h2 {
+                font-size: 2rem;
+            }
+            
+            .cta p {
+                font-size: 1.1rem !important;
+            }
+            
+            /* Footer mobile */
+            footer {
+                padding: 2rem 1rem 1rem;
+            }
+            
+            .social-links {
+                gap: 1rem;
+            }
+            
+            .social-links a {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+            
+            /* Decorative elements mobile */
+            .decoration {
+                display: none;
+            }
+            
+            /* Floating hearts mobile - reduce size */
+            .floating-heart {
+                font-size: 1rem !important;
+            }
+            
+            /* Prevent horizontal scroll from absolute elements */
+            .hero::before {
+                width: 400px;
+                height: 400px;
+            }
+            
+            #faq::after {
+                display: none;
+            }
+            
+            /* Error message mobile */
+            .error-message {
+                margin: 1rem;
+                font-size: 0.9rem;
             }
         }
 
