@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+    <url>
+        <loc>https://sticktogetherkit.com/</loc>
+        <lastmod>2025-01-26</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+        <image:image>
+            <image:loc>https://sticktogetherkit.com/producto1.jpeg</image:loc>
+            <image:title>Stick Together Kit - Kit Creativo para Parejas</image:title>
+            <image:caption>Kit completo con plastilina premium y actividades para parejas</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://sticktogetherkit.com/producto2.jpeg</image:loc>
+            <image:title>Contenido del Stick Together Kit</image:title>
+            <image:caption>Vista del contenido completo del kit creativo</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://sticktogetherkit.com/producto3.jpeg</image:loc>
+            <image:title>Kit abierto con herramientas</image:title>
+            <image:caption>Kit abierto mostrando todas las herramientas incluidas</image:caption>
+        </image:image>
+    </url>
+</urlset>
