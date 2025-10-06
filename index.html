@@ -18,15 +18,15 @@
     <meta property="og:url" content="https://sticktogetherkit.com/">
     <meta property="og:title" content="Stick Together Kit - Kit Creativo para Parejas">
     <meta property="og:description" content="Reconecta con tu pareja a través de la creatividad. Kit con plastilina premium y actividades diseñadas para crear momentos únicos sin pantallas.">
-    <meta property="og:image" content="https://sticktogetherkit.com/producto1.jpeg">
+    <meta property="og:image" content="https://sticktogetherkit.com/producto1.jpg">
     <meta property="og:locale" content="es_ES">
-    
+
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://sticktogetherkit.com/">
     <meta property="twitter:title" content="Stick Together Kit - Kit Creativo para Parejas">
     <meta property="twitter:description" content="Reconecta con tu pareja sin pantallas. Kit creativo con actividades diseñadas para fortalecer vínculos. Envío gratis.">
-    <meta property="twitter:image" content="https://sticktogetherkit.com/producto1.jpeg">
+    <meta property="twitter:image" content="https://sticktogetherkit.com/producto1.jpg">
     
     <!-- Schema.org JSON-LD -->
     <script type="application/ld+json">
@@ -36,9 +36,10 @@
         "name": "Stick Together Kit",
         "description": "Kit para salvar relaciones de la rutina mortal. 3 sesiones de 90 minutos sin pantallas para reconectar con tu pareja como al principio.",
         "image": [
-            "https://sticktogetherkit.com/producto1.jpeg",
-            "https://sticktogetherkit.com/producto2.jpeg",
-            "https://sticktogetherkit.com/producto3.jpeg"
+            "https://sticktogetherkit.com/producto1.jpg",
+            "https://sticktogetherkit.com/producto2.jpg",
+            "https://sticktogetherkit.com/producto3.jpg",
+            "https://sticktogetherkit.com/producto4.jpg"
         ],
         "brand": {
             "@type": "Brand",
@@ -134,39 +135,34 @@
             z-index: -1;
         }
 
-        /* Floating hearts animation */
-        @keyframes float-up {
-            0% {
-                transform: translateY(100vh) rotate(0deg);
-                opacity: 0;
+        /* Background images animation */
+        @keyframes background-fade {
+            0%, 100% {
+                opacity: 1;
             }
-            10% {
-                opacity: 0.3;
-            }
-            90% {
-                opacity: 0.3;
-            }
-            100% {
-                transform: translateY(-100vh) rotate(360deg);
+            50% {
                 opacity: 0;
             }
         }
 
-        .floating-heart {
+        .background-image {
             position: fixed;
-            color: var(--primary);
-            font-size: 1.5rem;
-            opacity: 0;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
             z-index: -1;
-            animation: float-up 15s infinite;
+            opacity: 0.15;
         }
 
-        .floating-heart:nth-child(1) { left: 10%; animation-delay: 0s; font-size: 1.2rem; }
-        .floating-heart:nth-child(2) { left: 25%; animation-delay: 3s; font-size: 1.8rem; }
-        .floating-heart:nth-child(3) { left: 40%; animation-delay: 6s; font-size: 1.4rem; }
-        .floating-heart:nth-child(4) { left: 60%; animation-delay: 9s; font-size: 1.6rem; }
-        .floating-heart:nth-child(5) { left: 75%; animation-delay: 12s; font-size: 1.3rem; }
-        .floating-heart:nth-child(6) { left: 90%; animation-delay: 15s; font-size: 1.7rem; }
+        .background-image:nth-child(1) {
+            animation: background-fade 10s ease-in-out infinite;
+        }
+
+        .background-image:nth-child(2) {
+            animation: background-fade 10s ease-in-out infinite reverse;
+        }
 
         /* Navigation */
         nav {
@@ -1252,9 +1248,9 @@
                 display: none;
             }
             
-            /* Floating hearts mobile - reduce size */
-            .floating-heart {
-                font-size: 1rem !important;
+            /* Background images mobile */
+            .background-image {
+                opacity: 0.1;
             }
             
             /* Prevent horizontal scroll from absolute elements */
@@ -1300,13 +1296,9 @@
     </style>
 </head>
 <body>
-    <!-- Floating hearts background -->
-    <div class="floating-heart">💕</div>
-    <div class="floating-heart">💖</div>
-    <div class="floating-heart">💝</div>
-    <div class="floating-heart">💗</div>
-    <div class="floating-heart">💓</div>
-    <div class="floating-heart">💞</div>
+    <!-- Background images -->
+    <img src="background1.jpg" alt="" class="background-image" loading="lazy">
+    <img src="background2.jpg" alt="" class="background-image" loading="lazy">
 
     <!-- Navigation -->
     <nav>
@@ -1359,9 +1351,10 @@
         <div class="product-content">
             <div class="carousel-wrapper">
                 <div class="carousel-container">
-                    <img src="producto1.jpeg" alt="Stick Together Kit completo con plastilina y cartas creativas" class="product-image" loading="lazy">
-                    <img src="producto2.jpeg" alt="Contenido del kit creativo para parejas" class="product-image" loading="lazy">
-                    <img src="producto3.jpeg" alt="Kit abierto mostrando herramientas y materiales" class="product-image" loading="lazy">
+                    <img src="producto1.jpg" alt="Stick Together Kit completo con plastilina y cartas creativas" class="product-image" loading="lazy">
+                    <img src="producto2.jpg" alt="Contenido del kit creativo para parejas" class="product-image" loading="lazy">
+                    <img src="producto3.jpg" alt="Kit abierto mostrando herramientas y materiales" class="product-image" loading="lazy">
+                    <img src="producto4.jpg" alt="Kit con todos los accesorios incluidos" class="product-image" loading="lazy">
                 </div>
                 <button class="carousel-btn prev" onclick="moveSlide(-1)" aria-label="Imagen anterior">❮</button>
                 <button class="carousel-btn next" onclick="moveSlide(1)" aria-label="Siguiente imagen">❯</button>
