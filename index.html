@@ -136,46 +136,39 @@
         }
 
         /* Background images animation */
-        @keyframes background-move-1 {
+        @keyframes float-up {
             0% {
-                background-position: 0 0;
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.4;
+            }
+            90% {
+                opacity: 0.4;
             }
             100% {
-                background-position: 100px 100px;
-            }
-        }
-
-        @keyframes background-move-2 {
-            0% {
-                background-position: 0 0;
-            }
-            100% {
-                background-position: -100px -100px;
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
             }
         }
 
         .background-image {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            width: 80px;
+            height: 80px;
+            opacity: 0;
             z-index: -1;
-            opacity: 0.08;
-            background-size: 400px 400px;
-            background-repeat: repeat;
+            animation: float-up 15s infinite;
+            object-fit: contain;
         }
 
-        .background-image:nth-child(1) {
-            background-image: url('background1.jpg');
-            animation: background-move-1 30s linear infinite;
-        }
-
-        .background-image:nth-child(2) {
-            background-image: url('background2.jpg');
-            animation: background-move-2 40s linear infinite;
-            opacity: 0.06;
-        }
+        .background-image:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .background-image:nth-child(2) { left: 25%; animation-delay: 3s; }
+        .background-image:nth-child(3) { left: 40%; animation-delay: 6s; }
+        .background-image:nth-child(4) { left: 60%; animation-delay: 9s; }
+        .background-image:nth-child(5) { left: 75%; animation-delay: 12s; }
+        .background-image:nth-child(6) { left: 90%; animation-delay: 15s; }
 
         /* Navigation */
         nav {
@@ -1263,8 +1256,8 @@
             
             /* Background images mobile */
             .background-image {
-                opacity: 0.05;
-                background-size: 250px 250px;
+                width: 60px;
+                height: 60px;
             }
             
             /* Prevent horizontal scroll from absolute elements */
@@ -1311,8 +1304,12 @@
 </head>
 <body>
     <!-- Background images -->
-    <div class="background-image"></div>
-    <div class="background-image"></div>
+    <img src="background1.jpg" alt="" class="background-image">
+    <img src="background2.jpg" alt="" class="background-image">
+    <img src="background1.jpg" alt="" class="background-image">
+    <img src="background2.jpg" alt="" class="background-image">
+    <img src="background1.jpg" alt="" class="background-image">
+    <img src="background2.jpg" alt="" class="background-image">
 
     <!-- Navigation -->
     <nav>
