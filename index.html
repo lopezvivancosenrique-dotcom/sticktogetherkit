@@ -136,20 +136,18 @@
         }
 
         /* Background images animation */
-        @keyframes float-up {
-            0% {
-                transform: translateY(100vh) rotate(0deg);
-                opacity: 0;
+        @keyframes subtle-float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
             }
-            10% {
-                opacity: 0.4;
+            25% {
+                transform: translate(10px, -10px) rotate(5deg);
             }
-            90% {
-                opacity: 0.4;
+            50% {
+                transform: translate(-5px, 5px) rotate(-3deg);
             }
-            100% {
-                transform: translateY(-100vh) rotate(360deg);
-                opacity: 0;
+            75% {
+                transform: translate(8px, -8px) rotate(4deg);
             }
         }
 
@@ -157,32 +155,32 @@
             position: fixed;
             width: 40px;
             height: 40px;
-            opacity: 0;
+            opacity: 0.3;
             z-index: -1;
-            animation: float-up 30s infinite;
+            animation: subtle-float 8s ease-in-out infinite;
             object-fit: contain;
         }
 
-        .background-image:nth-child(1) { left: 5%; animation-delay: 0s; }
-        .background-image:nth-child(2) { left: 12%; animation-delay: 5s; }
-        .background-image:nth-child(3) { left: 19%; animation-delay: 10s; }
-        .background-image:nth-child(4) { left: 26%; animation-delay: 15s; }
-        .background-image:nth-child(5) { left: 33%; animation-delay: 20s; }
-        .background-image:nth-child(6) { left: 40%; animation-delay: 25s; }
-        .background-image:nth-child(7) { left: 47%; animation-delay: 3s; }
-        .background-image:nth-child(8) { left: 54%; animation-delay: 8s; }
-        .background-image:nth-child(9) { left: 61%; animation-delay: 13s; }
-        .background-image:nth-child(10) { left: 68%; animation-delay: 18s; }
-        .background-image:nth-child(11) { left: 75%; animation-delay: 23s; }
-        .background-image:nth-child(12) { left: 82%; animation-delay: 28s; }
-        .background-image:nth-child(13) { left: 89%; animation-delay: 2s; }
-        .background-image:nth-child(14) { left: 8%; animation-delay: 7s; }
-        .background-image:nth-child(15) { left: 22%; animation-delay: 12s; }
-        .background-image:nth-child(16) { left: 36%; animation-delay: 17s; }
-        .background-image:nth-child(17) { left: 50%; animation-delay: 22s; }
-        .background-image:nth-child(18) { left: 64%; animation-delay: 27s; }
-        .background-image:nth-child(19) { left: 78%; animation-delay: 1s; }
-        .background-image:nth-child(20) { left: 92%; animation-delay: 6s; }
+        .background-image:nth-child(1) { left: 5%; top: 10%; animation-delay: 0s; }
+        .background-image:nth-child(2) { left: 12%; top: 25%; animation-delay: 1s; }
+        .background-image:nth-child(3) { left: 19%; top: 40%; animation-delay: 2s; }
+        .background-image:nth-child(4) { left: 26%; top: 55%; animation-delay: 3s; }
+        .background-image:nth-child(5) { left: 33%; top: 70%; animation-delay: 4s; }
+        .background-image:nth-child(6) { left: 40%; top: 15%; animation-delay: 5s; }
+        .background-image:nth-child(7) { left: 47%; top: 30%; animation-delay: 6s; }
+        .background-image:nth-child(8) { left: 54%; top: 45%; animation-delay: 7s; }
+        .background-image:nth-child(9) { left: 61%; top: 60%; animation-delay: 0.5s; }
+        .background-image:nth-child(10) { left: 68%; top: 75%; animation-delay: 1.5s; }
+        .background-image:nth-child(11) { left: 75%; top: 20%; animation-delay: 2.5s; }
+        .background-image:nth-child(12) { left: 82%; top: 35%; animation-delay: 3.5s; }
+        .background-image:nth-child(13) { left: 89%; top: 50%; animation-delay: 4.5s; }
+        .background-image:nth-child(14) { left: 8%; top: 65%; animation-delay: 5.5s; }
+        .background-image:nth-child(15) { left: 22%; top: 80%; animation-delay: 6.5s; }
+        .background-image:nth-child(16) { left: 36%; top: 12%; animation-delay: 7.5s; }
+        .background-image:nth-child(17) { left: 50%; top: 28%; animation-delay: 1.2s; }
+        .background-image:nth-child(18) { left: 64%; top: 42%; animation-delay: 2.2s; }
+        .background-image:nth-child(19) { left: 78%; top: 58%; animation-delay: 3.2s; }
+        .background-image:nth-child(20) { left: 92%; top: 72%; animation-delay: 4.2s; }
 
         /* Navigation */
         nav {
