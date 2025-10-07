@@ -1336,8 +1336,8 @@
                     <img src="producto3.jpg" alt="Kit abierto mostrando herramientas y materiales" class="product-image" loading="lazy">
                     <img src="producto4.jpg" alt="Kit con todos los accesorios incluidos" class="product-image" loading="lazy">
                 </div>
-                <button class="carousel-btn prev" onclick="moveSlide(-1)" aria-label="Imagen anterior">❮</button>
-                <button class="carousel-btn next" onclick="moveSlide(1)" aria-label="Siguiente imagen">❯</button>
+                <button class="carousel-btn prev" onclick="moveSlide(-1, true)" aria-label="Imagen anterior">❮</button>
+                <button class="carousel-btn next" onclick="moveSlide(1, true)" aria-label="Siguiente imagen">❯</button>
             </div>
             <div>
                 <ul class="product-features">
@@ -1556,25 +1556,33 @@
         // Cargar precio al iniciar
         loadPrice();
 
+        let autoPlayInterval = null;
+
         function toggleFAQ(element) {
             const parent = element.parentElement;
             parent.classList.toggle('active');
         }
 
-        function moveSlide(direction) {
+        function moveSlide(direction, isManual = false) {
             const slides = document.querySelectorAll('.carousel-container img');
             const totalSlides = slides.length;
-            
+
             currentSlide += direction;
             if (currentSlide < 0) currentSlide = totalSlides - 1;
             if (currentSlide >= totalSlides) currentSlide = 0;
-            
+
             const carousel = document.querySelector('.carousel-container');
             carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            // Si el usuario hace clic manualmente, detener auto-play
+            if (isManual && autoPlayInterval) {
+                clearInterval(autoPlayInterval);
+                autoPlayInterval = null;
+            }
         }
 
         // Auto-rotar carrusel cada 4 segundos
-        setInterval(() => moveSlide(1), 4000);
+        autoPlayInterval = setInterval(() => moveSlide(1), 4000);
 
         // Función para procesar el checkout con Stripe
         async function processCheckout() {
