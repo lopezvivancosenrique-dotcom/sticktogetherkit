@@ -405,6 +405,15 @@
             box-shadow: 0 20px 50px var(--shadow);
             background: white;
             padding: 10px;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        .carousel-wrapper:active {
+            cursor: grabbing;
         }
 
         .carousel-container {
@@ -1557,6 +1566,10 @@
         loadPrice();
 
         let autoPlayInterval = null;
+        let touchStartX = 0;
+        let touchEndX = 0;
+        let touchStartY = 0;
+        let touchEndY = 0;
 
         function toggleFAQ(element) {
             const parent = element.parentElement;
@@ -1581,8 +1594,86 @@
             }
         }
 
+        // Configurar eventos de swipe para el carrusel
+        function setupCarouselSwipe() {
+            const carouselWrapper = document.querySelector('.carousel-wrapper');
+
+            if (!carouselWrapper) return;
+
+            carouselWrapper.addEventListener('touchstart', function(e) {
+                touchStartX = e.changedTouches[0].screenX;
+                touchStartY = e.changedTouches[0].screenY;
+            }, { passive: true });
+
+            carouselWrapper.addEventListener('touchend', function(e) {
+                touchEndX = e.changedTouches[0].screenX;
+                touchEndY = e.changedTouches[0].screenY;
+                handleSwipe();
+            }, { passive: true });
+
+            // También agregar soporte para mouse drag en desktop
+            let isDragging = false;
+            let startX = 0;
+
+            carouselWrapper.addEventListener('mousedown', function(e) {
+                isDragging = true;
+                startX = e.pageX;
+                carouselWrapper.style.cursor = 'grabbing';
+            });
+
+            carouselWrapper.addEventListener('mousemove', function(e) {
+                if (!isDragging) return;
+                e.preventDefault();
+            });
+
+            carouselWrapper.addEventListener('mouseup', function(e) {
+                if (!isDragging) return;
+                isDragging = false;
+                carouselWrapper.style.cursor = 'grab';
+
+                const endX = e.pageX;
+                const diff = startX - endX;
+
+                // Si el movimiento es mayor a 50px, cambiar de slide
+                if (Math.abs(diff) > 50) {
+                    if (diff > 0) {
+                        moveSlide(1, true); // Swipe left - next
+                    } else {
+                        moveSlide(-1, true); // Swipe right - prev
+                    }
+                }
+            });
+
+            carouselWrapper.addEventListener('mouseleave', function() {
+                isDragging = false;
+                carouselWrapper.style.cursor = 'grab';
+            });
+        }
+
+        function handleSwipe() {
+            const diffX = touchStartX - touchEndX;
+            const diffY = touchStartY - touchEndY;
+
+            // Solo procesar si el swipe horizontal es mayor que el vertical
+            if (Math.abs(diffX) > Math.abs(diffY)) {
+                // Mínimo de 50px para considerar un swipe
+                if (Math.abs(diffX) > 50) {
+                    if (diffX > 0) {
+                        // Swipe left - siguiente
+                        moveSlide(1, true);
+                    } else {
+                        // Swipe right - anterior
+                        moveSlide(-1, true);
+                    }
+                }
+            }
+        }
+
         // Auto-rotar carrusel cada 4 segundos
         autoPlayInterval = setInterval(() => moveSlide(1), 4000);
+
+        // Inicializar swipe cuando el DOM esté listo
+        setupCarouselSwipe();
 
         // Función para restaurar botones al estado original
         function resetButtons() {
