@@ -1950,15 +1950,19 @@
 
         // Inicializar galería inmediatamente
         (function() {
-            const galleryItems = document.querySelectorAll('.gallery-item img');
-            galleryImages = Array.from(galleryItems);
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            const galleryImgs = document.querySelectorAll('.gallery-item img');
+            galleryImages = Array.from(galleryImgs);
 
             console.log('Gallery images found:', galleryImages.length);
 
-            galleryItems.forEach((img, index) => {
-                img.style.cursor = 'pointer';
-                img.onclick = function() {
-                    console.log('Image clicked:', index);
+            // Poner evento en el contenedor .gallery-item
+            galleryItems.forEach((item, index) => {
+                item.style.cursor = 'pointer';
+                item.onclick = function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    console.log('Gallery item clicked:', index);
                     openModal(index);
                 };
             });
