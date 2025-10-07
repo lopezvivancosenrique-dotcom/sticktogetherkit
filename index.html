@@ -103,37 +103,10 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: 
+            background:
                 radial-gradient(circle at 20% 80%, rgba(255, 182, 193, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(212, 165, 116, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 40% 40%, rgba(134, 194, 50, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 70% 60%, rgba(255, 182, 193, 0.1) 0%, transparent 40%);
+                radial-gradient(circle at 80% 20%, rgba(212, 165, 116, 0.15) 0%, transparent 50%);
             z-index: -2;
-        }
-
-        body::after {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: 
-                repeating-linear-gradient(
-                    45deg,
-                    transparent,
-                    transparent 35px,
-                    rgba(255, 182, 193, 0.03) 35px,
-                    rgba(255, 182, 193, 0.03) 70px
-                ),
-                repeating-linear-gradient(
-                    -45deg,
-                    transparent,
-                    transparent 35px,
-                    rgba(212, 165, 116, 0.03) 35px,
-                    rgba(212, 165, 116, 0.03) 70px
-                );
-            z-index: -1;
         }
 
         /* Background images animation */
@@ -1277,29 +1250,6 @@
             }
         }
 
-        /* Decorative elements */
-        .decoration {
-            position: absolute;
-            pointer-events: none;
-            opacity: 0.1;
-        }
-
-        .decoration-heart {
-            color: var(--primary);
-            font-size: 2rem;
-            animation: float-decoration 10s ease-in-out infinite;
-        }
-
-        .decoration-star {
-            color: var(--secondary);
-            font-size: 1.5rem;
-            animation: float-decoration 12s ease-in-out infinite reverse;
-        }
-
-        @keyframes float-decoration {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(180deg); }
-        }
     </style>
 </head>
 <body>
@@ -1325,9 +1275,6 @@
 
     <!-- Por Qué Nuestro Producto (Benefits) -->
     <section id="beneficios" class="hero">
-        <div class="decoration decoration-heart" style="top: 10%; left: 5%;">💕</div>
-        <div class="decoration decoration-star" style="top: 20%; right: 10%;">✨</div>
-        <div class="decoration decoration-heart" style="bottom: 15%; left: 10%;">💝</div>
         <div>
             <h1 class="logo">Stick Together Kit</h1>
             <p class="tagline">Citas únicas sin salir de casa</p>
@@ -1415,8 +1362,6 @@
 
     <!-- Hero/Landing (comprar) -->
     <section id="inicio">
-        <div class="decoration decoration-star" style="top: 20%; left: 10%;">⭐</div>
-        <div class="decoration decoration-heart" style="bottom: 20%; right: 15%;">💖</div>
         <div>
             <h2 class="section-title">Dale a tu relación lo que se merece</h2>
             <p style="font-size: 1.3rem; margin-bottom: 2rem;">

@@ -60,7 +60,6 @@
             z-index: -2;
         }
 
-        /* Confetti animation */
         @keyframes confetti-fall {
             0% {
                 transform: translateY(-100vh) rotate(0deg);
@@ -76,20 +75,9 @@
             position: fixed;
             width: 10px;
             height: 10px;
-            background-color: var(--primary);
             animation: confetti-fall 3s linear infinite;
             z-index: 100;
         }
-
-        .confetti:nth-child(1) { left: 10%; animation-delay: 0s; background-color: var(--primary); }
-        .confetti:nth-child(2) { left: 20%; animation-delay: 0.3s; background-color: var(--secondary); }
-        .confetti:nth-child(3) { left: 30%; animation-delay: 0.6s; background-color: var(--success); }
-        .confetti:nth-child(4) { left: 40%; animation-delay: 0.9s; background-color: var(--primary-dark); }
-        .confetti:nth-child(5) { left: 50%; animation-delay: 1.2s; background-color: var(--secondary-light); }
-        .confetti:nth-child(6) { left: 60%; animation-delay: 1.5s; background-color: var(--primary); }
-        .confetti:nth-child(7) { left: 70%; animation-delay: 1.8s; background-color: var(--success); }
-        .confetti:nth-child(8) { left: 80%; animation-delay: 2.1s; background-color: var(--secondary); }
-        .confetti:nth-child(9) { left: 90%; animation-delay: 2.4s; background-color: var(--primary-dark); }
 
         .success-container {
             background: white;
@@ -264,17 +252,6 @@
     </style>
 </head>
 <body>
-    <!-- Confetti -->
-    <div class="confetti"></div>
-    <div class="confetti"></div>
-    <div class="confetti"></div>
-    <div class="confetti"></div>
-    <div class="confetti"></div>
-    <div class="confetti"></div>
-    <div class="confetti"></div>
-    <div class="confetti"></div>
-    <div class="confetti"></div>
-
     <div class="success-container">
         <div class="success-icon">✓</div>
         <h1>¡Gracias por tu compra!</h1>
@@ -331,18 +308,16 @@
     </div>
 
     <script>
-        // Añadir más confetti dinámicamente
         setTimeout(() => {
+            const colors = ['#FFB6C1', '#D4A574', '#86C232', '#FF8FA3', '#E5C29F'];
             for (let i = 0; i < 20; i++) {
-                const confettiPiece = document.createElement('div');
-                confettiPiece.classList.add('confetti');
-                confettiPiece.style.left = Math.random() * 100 + '%';
-                confettiPiece.style.animationDelay = Math.random() * 3 + 's';
-                confettiPiece.style.backgroundColor = ['#FFB6C1', '#D4A574', '#86C232', '#FF8FA3', '#E5C29F'][Math.floor(Math.random() * 5)];
-                document.body.appendChild(confettiPiece);
-                
-                // Eliminar después de la animación
-                setTimeout(() => confettiPiece.remove(), 3000);
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 3000);
             }
         }, 100);
     </script>

@@ -61,39 +61,6 @@
             z-index: -2;
         }
 
-        /* Floating hearts background */
-        @keyframes float-up {
-            0% {
-                transform: translateY(100vh) rotate(0deg);
-                opacity: 0;
-            }
-            10% {
-                opacity: 0.3;
-            }
-            90% {
-                opacity: 0.3;
-            }
-            100% {
-                transform: translateY(-100vh) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        .floating-heart {
-            position: fixed;
-            color: var(--primary);
-            font-size: 1.5rem;
-            opacity: 0;
-            z-index: -1;
-            animation: float-up 15s infinite;
-        }
-
-        .floating-heart:nth-child(1) { left: 10%; animation-delay: 0s; font-size: 1.2rem; }
-        .floating-heart:nth-child(2) { left: 25%; animation-delay: 3s; font-size: 1.8rem; }
-        .floating-heart:nth-child(3) { left: 40%; animation-delay: 6s; font-size: 1.4rem; }
-        .floating-heart:nth-child(4) { left: 60%; animation-delay: 9s; font-size: 1.6rem; }
-        .floating-heart:nth-child(5) { left: 75%; animation-delay: 12s; font-size: 1.3rem; }
-        .floating-heart:nth-child(6) { left: 90%; animation-delay: 15s; font-size: 1.7rem; }
 
         .cancel-container {
             background: white;
@@ -276,14 +243,6 @@
     </style>
 </head>
 <body>
-    <!-- Floating hearts background -->
-    <div class="floating-heart">💕</div>
-    <div class="floating-heart">💖</div>
-    <div class="floating-heart">💝</div>
-    <div class="floating-heart">💗</div>
-    <div class="floating-heart">💓</div>
-    <div class="floating-heart">💞</div>
-
     <div class="cancel-container">
         <div class="cancel-icon">🛍️</div>
         <h1>¡Tu carrito te está esperando!</h1>
@@ -317,8 +276,6 @@
     </div>
 
     <script>
-        // Guardar en localStorage que el usuario abandonó el carrito
-        // Esto puede ser útil para futuras campañas de remarketing
         if (typeof(Storage) !== "undefined") {
             localStorage.setItem('abandonedCart', JSON.stringify({
                 date: new Date().toISOString(),
@@ -326,12 +283,6 @@
                 price: 24.99
             }));
         }
-
-        // Redirigir automáticamente después de 30 segundos
-        setTimeout(() => {
-            // Descomentar si quieres redirección automática
-            // window.location.href = '/';
-        }, 30000);
     </script>
 </body>
 </html>
