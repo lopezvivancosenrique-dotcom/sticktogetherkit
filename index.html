@@ -685,30 +685,10 @@
             overflow: hidden;
         }
 
-        .btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-            opacity: 0;
-            transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .btn:hover::before {
-            opacity: 1;
-        }
-
         .btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(233, 30, 99, 0.4);
-        }
-
-        .btn > * {
-            position: relative;
-            z-index: 1;
+            box-shadow: 0 8px 30px rgba(233, 30, 99, 0.5);
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #E91E63 100%);
         }
 
         .btn:disabled {
