@@ -1584,17 +1584,49 @@
         // Auto-rotar carrusel cada 4 segundos
         autoPlayInterval = setInterval(() => moveSlide(1), 4000);
 
+        // Función para restaurar botones al estado original
+        function resetButtons() {
+            const button1 = document.getElementById('checkout-button');
+            const button2 = document.getElementById('checkout-button-bottom');
+
+            if (button1) {
+                button1.disabled = false;
+                button1.innerHTML = 'Conseguir Mi Kit';
+            }
+            if (button2) {
+                button2.disabled = false;
+                const ctaText = document.getElementById('cta-button-text');
+                if (ctaText) {
+                    ctaText.textContent = `Quiero Mi Kit - ${productPrice}`;
+                }
+            }
+        }
+
+        // Restaurar botones cuando la página se vuelve visible (usuario vuelve de Stripe)
+        document.addEventListener('visibilitychange', function() {
+            if (document.visibilityState === 'visible') {
+                resetButtons();
+            }
+        });
+
+        // También restaurar con el evento pageshow (para Safari/iOS)
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) {
+                resetButtons();
+            }
+        });
+
         // Función para procesar el checkout con Stripe
         async function processCheckout() {
             const button = event.target;
             const errorDiv = document.getElementById('error-message');
-            
+
             // Deshabilitar botón y mostrar loading
             button.disabled = true;
             const originalText = button.innerHTML;
             button.innerHTML = '<span class="loading"></span> Procesando...';
             errorDiv.style.display = 'none';
-            
+
             try {
                 const response = await fetch('/.netlify/functions/create-checkout-session', {
                     method: 'POST',
@@ -1605,18 +1637,18 @@
                         priceId: 'price_1RmGe2Iu6qPP0Htur11KivWX'
                     })
                 });
-                
+
                 const session = await response.json();
-                
+
                 if (session.error) {
                     throw new Error(session.error);
                 }
-                
+
                 // Redirigir a Stripe Checkout
                 const result = await stripe.redirectToCheckout({
                     sessionId: session.sessionId
                 });
-                
+
                 if (result.error) {
                     throw new Error(result.error.message);
                 }
