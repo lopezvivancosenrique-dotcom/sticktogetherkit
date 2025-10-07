@@ -1917,48 +1917,9 @@
             observer.observe(el);
         });
 
-        // Modal de galería
+        // Modal de galería - Variables globales
         let currentImageIndex = 0;
         let galleryImages = [];
-
-        // Función para inicializar galería
-        function initGallery() {
-            const galleryItems = document.querySelectorAll('.gallery-item img');
-            galleryImages = Array.from(galleryItems);
-
-            galleryItems.forEach((img, index) => {
-                img.addEventListener('click', function() {
-                    openModal(index);
-                });
-            });
-        }
-
-        // Cerrar modal con ESC y flechas
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                closeModal();
-            }
-            if (e.key === 'ArrowLeft') {
-                changeImage(-1);
-            }
-            if (e.key === 'ArrowRight') {
-                changeImage(1);
-            }
-        });
-
-        // Cerrar al hacer click fuera de la imagen
-        window.addEventListener('load', function() {
-            const modal = document.getElementById('imageModal');
-            if (modal) {
-                modal.addEventListener('click', function(e) {
-                    if (e.target === this) {
-                        closeModal();
-                    }
-                });
-            }
-            // Inicializar galería cuando la página está lista
-            initGallery();
-        });
 
         function openModal(index) {
             currentImageIndex = index;
@@ -1986,6 +1947,45 @@
             const modalImg = document.getElementById('modalImage');
             modalImg.src = galleryImages[currentImageIndex].src;
         }
+
+        // Inicializar galería inmediatamente
+        (function() {
+            const galleryItems = document.querySelectorAll('.gallery-item img');
+            galleryImages = Array.from(galleryItems);
+
+            console.log('Gallery images found:', galleryImages.length);
+
+            galleryItems.forEach((img, index) => {
+                img.style.cursor = 'pointer';
+                img.onclick = function() {
+                    console.log('Image clicked:', index);
+                    openModal(index);
+                };
+            });
+
+            // Cerrar modal con ESC y flechas
+            document.onkeydown = function(e) {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+                if (e.key === 'ArrowLeft') {
+                    changeImage(-1);
+                }
+                if (e.key === 'ArrowRight') {
+                    changeImage(1);
+                }
+            };
+
+            // Cerrar al hacer click fuera de la imagen
+            const modal = document.getElementById('imageModal');
+            if (modal) {
+                modal.onclick = function(e) {
+                    if (e.target === modal) {
+                        closeModal();
+                    }
+                };
+            }
+        })();
     </script>
 </body>
 </html>
