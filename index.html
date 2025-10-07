@@ -786,6 +786,93 @@
             height: 180px;
             object-fit: cover;
             border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        /* Modal para ampliar imágenes */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90vh;
+            object-fit: contain;
+            animation: zoomIn 0.3s ease;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); }
+            to { transform: scale(1); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10000;
+        }
+
+        .modal-close:hover {
+            color: var(--primary);
+            transform: scale(1.2);
+        }
+
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 20px;
+            user-select: none;
+            transition: all 0.3s ease;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-nav:hover {
+            background: rgba(233, 30, 99, 0.8);
+        }
+
+        .modal-prev {
+            left: 20px;
+        }
+
+        .modal-next {
+            right: 20px;
         }
 
         /* FAQ */
@@ -1364,6 +1451,14 @@
         </div>
     </section>
 
+    <!-- Modal para ampliar imágenes -->
+    <div id="imageModal" class="modal">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <span class="modal-nav modal-prev" onclick="changeImage(-1)">❮</span>
+        <img class="modal-content" id="modalImage">
+        <span class="modal-nav modal-next" onclick="changeImage(1)">❯</span>
+    </div>
+
     <!-- Hero/Landing (comprar) -->
     <section id="inicio">
         <div>
@@ -1379,7 +1474,7 @@
 
     <!-- Galería Inspiración -->
     <section id="galeria">
-        <h2 class="section-title">Creaciones de otras parejas</h2>
+        <h2 class="section-title">Galería de Inspiración</h2>
         <p style="text-align: center; margin-bottom: 2rem; font-size: 1.2rem;">Mirad lo que podéis crear juntos</p>
         <div class="gallery-grid">
             <div class="gallery-item">
@@ -1821,6 +1916,69 @@
             el.style.transition = 'all 0.6s ease';
             observer.observe(el);
         });
+
+        // Modal de galería
+        let currentImageIndex = 0;
+        let galleryImages = [];
+
+        // Inicializar galería
+        document.addEventListener('DOMContentLoaded', function() {
+            const galleryItems = document.querySelectorAll('.gallery-item img');
+            galleryImages = Array.from(galleryItems);
+
+            galleryItems.forEach((img, index) => {
+                img.addEventListener('click', function() {
+                    openModal(index);
+                });
+            });
+
+            // Cerrar modal con ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+                if (e.key === 'ArrowLeft') {
+                    changeImage(-1);
+                }
+                if (e.key === 'ArrowRight') {
+                    changeImage(1);
+                }
+            });
+
+            // Cerrar al hacer click fuera de la imagen
+            document.getElementById('imageModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+        });
+
+        function openModal(index) {
+            currentImageIndex = index;
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modal.classList.add('active');
+            modalImg.src = galleryImages[currentImageIndex].src;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function changeImage(direction) {
+            currentImageIndex += direction;
+            if (currentImageIndex < 0) {
+                currentImageIndex = galleryImages.length - 1;
+            }
+            if (currentImageIndex >= galleryImages.length) {
+                currentImageIndex = 0;
+            }
+            const modalImg = document.getElementById('modalImage');
+            modalImg.src = galleryImages[currentImageIndex].src;
+        }
     </script>
 </body>
 </html>
