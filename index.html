@@ -1359,7 +1359,7 @@
             <p style="font-size: 1.3rem; margin-bottom: 2rem;">
                 Tiempo de calidad, risas y conversaciones reales
             </p>
-            <p class="price">24,99€</p>
+            <p class="price" id="price-display">Cargando...</p>
             <button id="checkout-button" class="btn">Conseguir Mi Kit</button>
             <div id="error-message" class="error-message"></div>
         </div>
@@ -1490,7 +1490,7 @@
         <h2>3 citas únicas esperándoos</h2>
         <p>Sin reservas, sin desplazamientos, sin complicaciones</p>
         <button class="btn" id="checkout-button-bottom">
-            Quiero Mi Kit - 24,99€
+            <span id="cta-button-text">Quiero Mi Kit - Cargando...</span>
         </button>
     </section>
 
@@ -1526,8 +1526,35 @@
     <script>
         // Configurar Stripe
         const stripe = Stripe('pk_live_51RmGOzIu6qPP0HtuazeoPRVapvYmROFAczx5j5RDulHRaQYT0jWtzpd28seUdstO2jGapVSvUxrFgHnAK6eKfam900h0snDZor');
-        
+
         let currentSlide = 0;
+        let productPrice = '24,99€'; // Fallback price
+
+        // Cargar precio desde Stripe al cargar la página
+        async function loadPrice() {
+            try {
+                const response = await fetch('/.netlify/functions/get-price');
+                const data = await response.json();
+
+                if (data.formatted) {
+                    productPrice = data.formatted;
+                    document.getElementById('price-display').textContent = productPrice;
+                    document.getElementById('cta-button-text').textContent = `Quiero Mi Kit - ${productPrice}`;
+                } else {
+                    // Usar precio por defecto si hay error
+                    document.getElementById('price-display').textContent = productPrice;
+                    document.getElementById('cta-button-text').textContent = `Quiero Mi Kit - ${productPrice}`;
+                }
+            } catch (error) {
+                console.error('Error loading price:', error);
+                // Usar precio por defecto si hay error
+                document.getElementById('price-display').textContent = productPrice;
+                document.getElementById('cta-button-text').textContent = `Quiero Mi Kit - ${productPrice}`;
+            }
+        }
+
+        // Cargar precio al iniciar
+        loadPrice();
 
         function toggleFAQ(element) {
             const parent = element.parentElement;
