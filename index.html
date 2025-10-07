@@ -1921,8 +1921,8 @@
         let currentImageIndex = 0;
         let galleryImages = [];
 
-        // Inicializar galería
-        document.addEventListener('DOMContentLoaded', function() {
+        // Función para inicializar galería
+        function initGallery() {
             const galleryItems = document.querySelectorAll('.gallery-item img');
             galleryImages = Array.from(galleryItems);
 
@@ -1931,26 +1931,33 @@
                     openModal(index);
                 });
             });
+        }
 
-            // Cerrar modal con ESC
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape') {
-                    closeModal();
-                }
-                if (e.key === 'ArrowLeft') {
-                    changeImage(-1);
-                }
-                if (e.key === 'ArrowRight') {
-                    changeImage(1);
-                }
-            });
+        // Cerrar modal con ESC y flechas
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+            if (e.key === 'ArrowLeft') {
+                changeImage(-1);
+            }
+            if (e.key === 'ArrowRight') {
+                changeImage(1);
+            }
+        });
 
-            // Cerrar al hacer click fuera de la imagen
-            document.getElementById('imageModal').addEventListener('click', function(e) {
-                if (e.target === this) {
-                    closeModal();
-                }
-            });
+        // Cerrar al hacer click fuera de la imagen
+        window.addEventListener('load', function() {
+            const modal = document.getElementById('imageModal');
+            if (modal) {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        closeModal();
+                    }
+                });
+            }
+            // Inicializar galería cuando la página está lista
+            initGallery();
         });
 
         function openModal(index) {
