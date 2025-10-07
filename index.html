@@ -458,7 +458,7 @@
 
         .product-features li {
             margin-bottom: 1rem;
-            padding: 1rem 1rem 1rem 2.5rem;
+            padding: 1rem 1rem 1rem 1.5rem;
             position: relative;
             font-size: 1rem;
             color: var(--dark);
@@ -466,22 +466,13 @@
             line-height: 1.5;
             background: rgba(255, 255, 255, 0.5);
             border-radius: 8px;
-            border-left: 3px solid var(--success);
+            border-left: 3px solid var(--primary);
             transition: all 0.3s ease;
-        }
-
-        .product-features li::before {
-            content: '✓';
-            position: absolute;
-            left: 0.75rem;
-            color: var(--success);
-            font-weight: 600;
-            font-size: 1.2rem;
         }
 
         .product-features li:hover {
             background: rgba(255, 255, 255, 0.8);
-            border-left-color: var(--primary);
+            border-left-width: 4px;
             transform: translateX(5px);
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
         }
