@@ -1696,17 +1696,38 @@
             }
         }
 
+        // Detectar si el usuario vuelve desde Stripe Checkout
+        let checkoutInitiated = false;
+
+        // Marcar cuando se inicia el checkout
+        function markCheckoutInitiated() {
+            checkoutInitiated = true;
+            sessionStorage.setItem('stripeCheckoutInitiated', 'true');
+        }
+
         // Restaurar botones cuando la página se vuelve visible (usuario vuelve de Stripe)
         document.addEventListener('visibilitychange', function() {
             if (document.visibilityState === 'visible') {
-                resetButtons();
+                // Si habíamos iniciado checkout y volvemos, redirigir a cancel
+                if (sessionStorage.getItem('stripeCheckoutInitiated') === 'true') {
+                    sessionStorage.removeItem('stripeCheckoutInitiated');
+                    window.location.href = '/cancel.html';
+                } else {
+                    resetButtons();
+                }
             }
         });
 
         // También restaurar con el evento pageshow (para Safari/iOS)
         window.addEventListener('pageshow', function(event) {
             if (event.persisted) {
-                resetButtons();
+                // Si habíamos iniciado checkout y volvemos, redirigir a cancel
+                if (sessionStorage.getItem('stripeCheckoutInitiated') === 'true') {
+                    sessionStorage.removeItem('stripeCheckoutInitiated');
+                    window.location.href = '/cancel.html';
+                } else {
+                    resetButtons();
+                }
             }
         });
 
@@ -1738,6 +1759,9 @@
                     throw new Error(session.error);
                 }
 
+                // Marcar que se ha iniciado el checkout
+                markCheckoutInitiated();
+
                 // Redirigir a Stripe Checkout
                 const result = await stripe.redirectToCheckout({
                     sessionId: session.sessionId
@@ -1752,6 +1776,8 @@
                 errorDiv.style.display = 'block';
                 button.disabled = false;
                 button.innerHTML = originalText;
+                // Si hay error, limpiar el flag
+                sessionStorage.removeItem('stripeCheckoutInitiated');
             }
         }
 
