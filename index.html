@@ -246,27 +246,16 @@
         }
 
         .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(3rem, 7vw, 5rem);
+            font-family: 'Caveat', cursive;
+            font-size: clamp(3.5rem, 8vw, 5.5rem);
             font-weight: 700;
             color: var(--dark);
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
             position: relative;
             display: inline-block;
-            letter-spacing: -0.02em;
-            line-height: 1.2;
-        }
-
-        .logo::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
-            border-radius: 2px;
-            opacity: 0.8;
+            letter-spacing: 0.01em;
+            line-height: 1.1;
+            text-shadow: 2px 2px 0px rgba(233, 30, 99, 0.15);
         }
 
         .tagline {
@@ -1086,11 +1075,8 @@
             }
             
             .logo {
-                font-size: 2.5rem;
-            }
-
-            .logo::after {
-                height: 3px;
+                font-size: 2.75rem;
+                text-shadow: 1.5px 1.5px 0px rgba(233, 30, 99, 0.15);
             }
 
             .tagline {
