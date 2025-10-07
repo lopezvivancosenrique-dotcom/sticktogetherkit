@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <!-- SEO Meta Tags -->
     <title>¡Gracias por tu compra! - Stick Together Kit</title>
     <meta name="description" content="Tu pedido de Stick Together Kit ha sido confirmado. Pronto recibirás tu kit creativo para parejas.">
     <meta name="robots" content="noindex, nofollow">
-    
-    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Caveat:wght@400;600;700&family=Patrick+Hand&family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
-    
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
     <style>
         * {
             margin: 0;
@@ -19,32 +20,33 @@
         }
 
         :root {
-            --primary: #FFB6C1;
-            --primary-dark: #FF8FA3;
-            --secondary: #D4A574;
-            --secondary-light: #E5C29F;
-            --dark: #8B6F47;
-            --cream: #FFF8E7;
-            --cream-light: #FFFEF9;
-            --success: #86C232;
+            --primary: #E91E63;
+            --primary-dark: #C2185B;
+            --secondary: #FF6B9D;
+            --dark: #2D3436;
+            --text-secondary: #636E72;
+            --cream: #FAFAFA;
+            --success: #4CAF50;
             --white: #FFFFFF;
-            --shadow: rgba(139, 111, 71, 0.1);
+            --shadow: rgba(0, 0, 0, 0.08);
+            --shadow-lg: rgba(0, 0, 0, 0.12);
         }
 
         body {
-            font-family: 'Patrick Hand', cursive;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             background-color: var(--cream);
             color: var(--dark);
-            line-height: 1.6;
+            line-height: 1.7;
             overflow-x: hidden;
             position: relative;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
-        /* Creative background pattern */
         body::before {
             content: '';
             position: fixed;
@@ -52,274 +54,159 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: 
-                radial-gradient(circle at 20% 80%, rgba(255, 182, 193, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(212, 165, 116, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 40% 40%, rgba(134, 194, 50, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 70% 60%, rgba(255, 182, 193, 0.1) 0%, transparent 40%);
-            z-index: -2;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(233, 30, 99, 0.08) 0%, transparent 60%),
+                radial-gradient(circle at 80% 20%, rgba(76, 175, 80, 0.06) 0%, transparent 60%);
+            z-index: -1;
         }
 
-        @keyframes confetti-fall {
-            0% {
-                transform: translateY(-100vh) rotate(0deg);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(100vh) rotate(720deg);
-                opacity: 0;
-            }
-        }
-
-        .confetti {
-            position: fixed;
-            width: 10px;
-            height: 10px;
-            animation: confetti-fall 3s linear infinite;
-            z-index: 100;
-        }
-
-        .success-container {
+        .container {
             background: white;
             padding: 3rem;
-            border-radius: 30px;
-            box-shadow: 0 20px 60px var(--shadow);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px var(--shadow);
             text-align: center;
             max-width: 600px;
             width: 90%;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .success-container::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, var(--success), transparent);
-            opacity: 0.05;
-            transform: rotate(45deg);
-        }
-
-        @keyframes success-check {
-            0% {
-                transform: scale(0) rotate(0deg);
-            }
-            50% {
-                transform: scale(1.2) rotate(360deg);
-            }
-            100% {
-                transform: scale(1) rotate(360deg);
-            }
+            border: 1px solid rgba(0, 0, 0, 0.06);
         }
 
         .success-icon {
-            font-size: 5rem;
+            font-size: 4rem;
             color: var(--success);
-            display: inline-block;
-            animation: success-check 0.8s ease-out;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
         }
 
         h1 {
-            font-family: 'Caveat', cursive;
-            font-size: 3rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
             color: var(--dark);
             margin-bottom: 1rem;
-            text-shadow: 2px 2px 0px rgba(134, 194, 50, 0.2);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
         }
 
         .order-info {
             background: var(--cream);
-            padding: 1.5rem;
-            border-radius: 20px;
+            padding: 2rem;
+            border-radius: 12px;
             margin: 2rem 0;
-            border: 2px dashed var(--secondary);
+            text-align: left;
         }
 
         .order-info h2 {
-            font-family: 'Kalam', cursive;
-            font-size: 1.5rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
             color: var(--dark);
             margin-bottom: 1rem;
         }
 
-        .order-details {
-            text-align: left;
-            margin: 1rem 0;
+        .order-details p {
+            margin: 0.75rem 0;
+            font-size: 1rem;
+            color: var(--dark);
         }
 
-        .order-details p {
-            margin: 0.5rem 0;
-            font-size: 1.1rem;
+        .order-details strong {
+            font-weight: 600;
         }
 
         .btn {
             display: inline-block;
-            padding: 1.2rem 3rem;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: white;
             text-decoration: none;
-            border-radius: 50px;
-            font-size: 1.3rem;
-            font-weight: 700;
-            transition: all 0.3s ease;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             cursor: pointer;
             border: none;
-            font-family: 'Kalam', cursive;
-            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.5);
-            position: relative;
-            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 4px 20px rgba(233, 30, 99, 0.3);
             margin-top: 1.5rem;
         }
 
         .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(255, 182, 193, 0.7);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(233, 30, 99, 0.4);
         }
 
-        .social-share {
-            margin-top: 2rem;
-            padding-top: 2rem;
-            border-top: 2px solid var(--cream);
-        }
-
-        .social-share h3 {
-            font-family: 'Kalam', cursive;
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
+        .email-note {
+            background: rgba(76, 175, 80, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-size: 0.95rem;
             color: var(--dark);
         }
 
-        .share-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .share-btn {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.8rem 1.5rem;
-            background: var(--primary);
-            color: white;
-            text-decoration: none;
-            border-radius: 25px;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            gap: 0.5rem;
-        }
-
-        .share-btn:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-        }
-
-        .share-btn.facebook { background: #1877f2; }
-        .share-btn.facebook:hover { background: #166fe5; }
-        
-        .share-btn.twitter { background: #1da1f2; }
-        .share-btn.twitter:hover { background: #1a91da; }
-        
-        .share-btn.whatsapp { background: #25d366; }
-        .share-btn.whatsapp:hover { background: #22c55e; }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-
-        .pulse {
-            animation: pulse 2s ease-in-out infinite;
-        }
-
         @media (max-width: 768px) {
-            .success-container {
+            .container {
                 padding: 2rem;
             }
-            
+
             h1 {
                 font-size: 2rem;
             }
-            
+
             .success-icon {
-                font-size: 4rem;
+                font-size: 3rem;
             }
         }
     </style>
 </head>
 <body>
-    <div class="success-container">
+    <div class="container">
         <div class="success-icon">✓</div>
         <h1>¡Gracias por tu compra!</h1>
-        <p style="font-size: 1.2rem; margin-bottom: 1.5rem;">Tu pedido ha sido confirmado con éxito</p>
-        
+        <p>Tu pedido ha sido confirmado con éxito</p>
+
         <div class="order-info">
-            <h2>📦 Detalles del pedido</h2>
+            <h2>Detalles del pedido</h2>
             <div class="order-details">
                 <p><strong>Producto:</strong> Stick Together Kit</p>
-                <p><strong>Precio:</strong> 24,99€</p>
+                <p><strong>Precio:</strong> <span id="price-display">Cargando...</span></p>
                 <p><strong>Envío:</strong> Gratis</p>
                 <p><strong>Tiempo de entrega:</strong> 2-4 días laborables</p>
             </div>
-            <p style="margin-top: 1rem; font-style: italic;">
-                💌 Recibirás un email de confirmación con todos los detalles y el número de seguimiento.
-            </p>
-        </div>
-
-        <div class="social-share">
-            <h3>¡Comparte tu emoción!</h3>
-            <p style="margin-bottom: 1rem;">Cuéntale a tus amigos sobre Stick Together Kit</p>
-            <div class="share-buttons">
-                <a href="https://www.facebook.com/sharer/sharer.php?u=https://sticktogetherkit.com" 
-                   target="_blank" 
-                   rel="noopener"
-                   class="share-btn facebook">
-                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                    </svg>
-                    Facebook
-                </a>
-                <a href="https://twitter.com/intent/tweet?text=¡Acabo%20de%20comprar%20Stick%20Together%20Kit!%20Un%20kit%20creativo%20para%20parejas%20🎨💑&url=https://sticktogetherkit.com" 
-                   target="_blank" 
-                   rel="noopener"
-                   class="share-btn twitter">
-                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
-                    </svg>
-                    Twitter
-                </a>
-                <a href="https://wa.me/?text=¡Acabo%20de%20comprar%20Stick%20Together%20Kit!%20Un%20kit%20creativo%20para%20parejas%20🎨💑%20https://sticktogetherkit.com" 
-                   target="_blank" 
-                   rel="noopener"
-                   class="share-btn whatsapp">
-                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                    </svg>
-                    WhatsApp
-                </a>
+            <div class="email-note">
+                📧 Recibirás un email de confirmación con todos los detalles y el número de seguimiento.
             </div>
         </div>
 
-        <a href="/" class="btn pulse">Volver al inicio</a>
+        <a href="/" class="btn">Volver al inicio</a>
     </div>
 
     <script>
-        setTimeout(() => {
-            const colors = ['#FFB6C1', '#D4A574', '#86C232', '#FF8FA3', '#E5C29F'];
-            for (let i = 0; i < 20; i++) {
-                const confetti = document.createElement('div');
-                confetti.className = 'confetti';
-                confetti.style.left = Math.random() * 100 + '%';
-                confetti.style.animationDelay = Math.random() * 3 + 's';
-                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                document.body.appendChild(confetti);
-                setTimeout(() => confetti.remove(), 3000);
+        // Cargar precio desde Stripe
+        async function loadPrice() {
+            try {
+                const response = await fetch('/.netlify/functions/get-price');
+                const data = await response.json();
+
+                if (data.formatted) {
+                    document.getElementById('price-display').textContent = data.formatted;
+                } else {
+                    document.getElementById('price-display').textContent = '24,99€';
+                }
+            } catch (error) {
+                console.error('Error loading price:', error);
+                document.getElementById('price-display').textContent = '24,99€';
             }
-        }, 100);
+        }
+
+        loadPrice();
     </script>
 </body>
 </html>
