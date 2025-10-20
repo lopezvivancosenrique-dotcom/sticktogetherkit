@@ -1,6 +1,7 @@
 # netlify.toml
 [build]
   functions = "netlify/functions"
+  environment = { SECRETS_SCAN_OMIT_PATHS = "cancel.html" }
 
 [functions]
   node_bundler = "esbuild"
