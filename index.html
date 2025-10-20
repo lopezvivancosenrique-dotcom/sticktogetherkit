@@ -408,13 +408,13 @@
             border-radius: 20px;
             box-shadow: 0 20px 50px var(--shadow);
             background: white;
-            padding: 10px;
+            border: 10px solid white;
             cursor: grab;
             user-select: none;
             -webkit-user-select: none;
             -moz-user-select: none;
             -ms-user-select: none;
-            clip-path: inset(0 round 20px);
+            box-sizing: border-box;
         }
 
         .carousel-wrapper:active {
@@ -1394,18 +1394,16 @@
         <div>
             <h1 class="logo">Stick Together Kit</h1>
             <p class="tagline">Citas únicas sin salir de casa</p>
-        </div>
-    </section>
 
-    <!-- CTA Section -->
-    <section style="padding: 3rem 2rem 4rem; text-align: center; background: transparent; margin-bottom: 4rem;">
-        <div style="max-width: 400px; margin: 0 auto;">
-            <p style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 1rem; font-weight: 500;">
-                ¿Listo para reconectar?
-            </p>
-            <button onclick="processCheckout(event)" class="btn" style="width: 100%; max-width: 300px;">
-                Comprar ahora
-            </button>
+            <!-- CTA dentro del hero -->
+            <div style="max-width: 400px; margin: 2rem auto 0;">
+                <p style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 1rem; font-weight: 500;">
+                    ¿Listo para reconectar?
+                </p>
+                <button onclick="processCheckout(event)" class="btn" style="width: 100%; max-width: 300px;">
+                    Comprar ahora
+                </button>
+            </div>
         </div>
     </section>
 
