@@ -1460,10 +1460,11 @@
 
         .kits-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            max-width: 900px;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.8rem;
+            max-width: 1080px;
             margin: 2.5rem auto 0;
+            align-items: start;
         }
 
         .kit-card {
@@ -1477,6 +1478,17 @@
         }
 
         .kit-card.amigos { border-top-color: #E8541A; }
+        .kit-card.vol2 { border-top-color: var(--primary); }
+
+        .kit-cover {
+            display: block;
+            width: 130px;
+            height: 130px;
+            margin: 0.2rem 0 1rem;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 8px 20px var(--shadow);
+        }
 
         .kit-badge {
             position: absolute;
@@ -1506,6 +1518,16 @@
             transform: none;
             box-shadow: none;
         }
+
+        .btn.btn-soon.rosa,
+        .btn.btn-soon.rosa:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .kit-card.vol2 .kit-badge { background: var(--primary); }
+        .kit-card.vol2 .kit-para { color: var(--primary); }
+        .kit-card.vol2 ul li::before { content: '♥'; color: var(--primary-light); }
 
         .kit-card h3 {
             font-family: 'Playfair Display', serif;
@@ -1683,9 +1705,9 @@
         </div>
     </section>
 
-    <!-- Los dos kits -->
+    <!-- Los kits -->
     <section id="kits">
-        <h2 class="section-title">Dos kits, según con quién</h2>
+        <h2 class="section-title">Nuestros kits, según con quién</h2>
         <div class="kits-grid">
             <div class="kit-card">
                 <h3>Kit de Parejas</h3>
@@ -1698,6 +1720,20 @@
                     <li>Caja kraft lista para regalar</li>
                 </ul>
                 <button onclick="irATienda()" class="btn" style="width: 100%;">Verlo en TikTok Shop</button>
+            </div>
+            <div class="kit-card vol2">
+                <span class="kit-badge">Próximamente</span>
+                <img src="images/productos/pegatina-kit-parejas.webp" alt="Pegatina del Kit de Parejas: dos figuras de plastilina de la mano" class="kit-cover" loading="lazy" width="700" height="700">
+                <h3>Kit de Parejas Vol.2</h3>
+                <p class="kit-para">la nueva versión</p>
+                <ul>
+                    <li>12 cartas con retos nuevos</li>
+                    <li>Imán para pegar vuestra figura en la nevera</li>
+                    <li>12 colores de plastilina</li>
+                    <li>Set de herramientas de madera</li>
+                    <li>Caja kraft lista para regalar</li>
+                </ul>
+                <button class="btn btn-soon rosa" style="width: 100%;" disabled>Próximamente</button>
             </div>
             <div class="kit-card amigos">
                 <span class="kit-badge">Próximamente</span>
