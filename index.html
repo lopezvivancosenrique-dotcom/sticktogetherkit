@@ -241,12 +241,29 @@
             background-repeat: no-repeat;
         }
 
+        /* Vídeo de portada: solo en escritorio, la foto queda de respaldo */
+        .hero-video {
+            display: none;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+            .hero-video { display: block; }
+        }
+
+        .hero::after { z-index: 1; }
+
         .hero-content {
             position: absolute;
             left: 50%;
             bottom: 10vh;
             transform: translateX(-50%);
-            z-index: 1;
+            z-index: 2;
             width: min(520px, 92vw);
             padding: 1.5rem 1rem 1rem;
         }
@@ -419,8 +436,8 @@
             color: var(--text-secondary);
         }
 
-        /* Product Section */
-        #producto {
+        /* Primera sección bajo la portada */
+        #kits {
             background: 
                 linear-gradient(to bottom, rgba(255, 255, 255, 0.95), rgba(255, 248, 231, 0.95)),
                 radial-gradient(circle at 30% 50%, rgba(255, 182, 193, 0.1) 0%, transparent 40%),
@@ -469,7 +486,8 @@
             height: 100%;
             flex-shrink: 0;
             border-radius: 15px;
-            object-fit: cover;
+            object-fit: contain;
+            background: var(--white);
         }
 
         .carousel-btn {
@@ -1247,8 +1265,8 @@
                 font-size: 0.9rem;
             }
             
-            /* Product section mobile */
-            #producto {
+            /* Primera sección bajo la portada, en móvil */
+            #kits {
                 padding-top: 4rem;
                 border-radius: 30px 30px 0 0;
             }
@@ -1453,55 +1471,104 @@
             }
         }
 
-        /* ---------- Dos kits ---------- */
-        #kits {
-            padding: 4rem 1.5rem;
+        /* ---------- Los kits ---------- */
+        .kits-intro {
+            text-align: center;
+            font-size: clamp(1rem, 2.4vw, 1.15rem);
+            color: var(--text-secondary);
+            margin: -2rem auto 3.5rem;
+            max-width: 620px;
         }
 
-        .kits-grid {
+        /* Cada kit: sus fotos a un lado y lo que ofrece al otro */
+        .kit-bloque {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 1.8rem;
-            max-width: 1080px;
-            margin: 2.5rem auto 0;
-            align-items: start;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto 3.5rem;
         }
 
-        .kit-card {
-            background: var(--white);
-            border-radius: 24px;
-            padding: 2.2rem 1.8rem;
-            box-shadow: 0 10px 30px var(--shadow);
-            text-align: left;
-            border-top: 5px solid var(--primary);
+        @media (min-width: 769px) {
+            .kit-bloque {
+                grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+                gap: 3rem;
+                margin-bottom: 4.5rem;
+            }
+
+            .kit-bloque.invertido .kit-carousel { order: 2; }
+        }
+
+        .kit-carousel {
+            width: 100%;
+            height: auto;
+        }
+
+        .kit-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.6rem, 4vw, 2rem);
+            margin: 0.6rem 0 0.4rem;
+        }
+
+        .kit-claim {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.4rem;
+        }
+
+        .kit-bloque.amigos .kit-claim { color: #E8541A; }
+
+        .kit-info ul {
+            list-style: none;
+            margin: 0 0 1.8rem;
+            padding: 0;
+        }
+
+        .kit-info ul li {
+            padding: 0.45rem 0 0.45rem 1.7rem;
             position: relative;
+            color: var(--text-secondary);
+            line-height: 1.5;
         }
 
-        .kit-card.amigos { border-top-color: #E8541A; }
-        .kit-card.vol2 { border-top-color: var(--primary); }
+        .kit-info ul li strong { color: var(--dark); font-weight: 600; }
 
-        .kit-cover {
-            display: block;
-            width: 130px;
-            height: 130px;
-            margin: 0.2rem 0 1rem;
-            border-radius: 50%;
-            object-fit: cover;
-            box-shadow: 0 8px 20px var(--shadow);
-        }
-
-        .kit-badge {
+        .kit-info ul li::before {
+            content: '♥';
             position: absolute;
-            top: 1.2rem;
-            right: 1.2rem;
-            background: #E8541A;
+            left: 0;
+            color: var(--primary-light);
+        }
+
+        .kit-bloque.amigos .kit-info ul li::before { content: '★'; color: #FFC839; }
+
+        .kit-tag {
+            display: inline-block;
+            background: var(--primary);
             color: var(--white);
             font-size: 0.72rem;
             font-weight: 700;
             letter-spacing: 0.06em;
             text-transform: uppercase;
-            padding: 0.35rem 0.75rem;
+            padding: 0.35rem 0.8rem;
             border-radius: 999px;
+        }
+
+        .kit-tag.disponible { background: #2E9E5B; }
+        .kit-tag.naranja { background: #E8541A; }
+
+        .kit-info .btn { width: 100%; max-width: 320px; }
+
+        @media (min-width: 769px) {
+            .kit-info .btn { width: auto; }
+        }
+
+        .kit-nota {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.8rem;
         }
 
         .btn.btn-soon {
@@ -1524,45 +1591,6 @@
             color: var(--primary);
             border-color: var(--primary);
         }
-
-        .kit-card.vol2 .kit-badge { background: var(--primary); }
-        .kit-card.vol2 .kit-para { color: var(--primary); }
-        .kit-card.vol2 ul li::before { content: '♥'; color: var(--primary-light); }
-
-        .kit-card h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.7rem;
-            margin-bottom: 0.3rem;
-        }
-
-        .kit-card .kit-para {
-            font-family: 'Caveat', cursive;
-            font-size: 1.35rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-        }
-
-        .kit-card.amigos .kit-para { color: #E8541A; }
-
-        .kit-card ul {
-            list-style: none;
-            margin: 0 0 1.5rem;
-        }
-
-        .kit-card ul li {
-            padding: 0.4rem 0 0.4rem 1.6rem;
-            position: relative;
-            color: var(--text-secondary);
-        }
-
-        .kit-card ul li::before {
-            content: '♥';
-            position: absolute;
-            left: 0;
-            color: var(--primary-light);
-        }
-
-        .kit-card.amigos ul li::before { content: '★'; color: #FFC839; }
 
         /* ---------- Prueba social ---------- */
         .social-proof {
@@ -1636,8 +1664,8 @@
     <!-- Navigation -->
     <nav>
         <ul>
-            <li><a href="#producto">Qué Incluye</a></li>
             <li><a href="#kits">Los Kits</a></li>
+            <li><a href="#resenas">Reseñas</a></li>
             <li><a href="#inicio">Comprar</a></li>
             <li><a href="#galeria">Galería</a></li>
             <li><a href="#faq">FAQ</a></li>
@@ -1646,6 +1674,8 @@
 
     <!-- Hero -->
     <section class="hero">
+        <video class="hero-video" id="heroVideo" muted loop playsinline preload="none"
+               data-webm="video/hero-loop.webm" data-mp4="video/hero-loop.mp4" aria-hidden="true"></video>
         <div class="hero-content">
             <h1 class="logo visually-hidden">Stick Together Kit</h1>
             <p class="tagline" style="margin-bottom: 1.2rem;">Citas únicas sin salir de casa</p>
@@ -1658,24 +1688,6 @@
                 <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.8rem;">
                     17,99 € · envío incluido
                 </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Qué Incluye -->
-    <section id="producto">
-        <h2 class="section-title">¿Qué Incluye el Kit?</h2>
-        <div class="product-content">
-            <div class="carousel-wrapper">
-                <div class="carousel-container">
-                    <img src="images/productos/12-colores.webp" alt="Los 12 colores de plastilina del kit" class="product-image" width="1200" height="1200">
-                    <img src="images/productos/cartas.webp" alt="Cartas con instrucciones y retos del Stick Together Kit" class="product-image" loading="lazy" width="1200" height="1200">
-                    <img src="images/productos/herramientas.webp" alt="Set de herramientas de madera para moldear la plastilina" class="product-image" loading="lazy" width="1200" height="1200">
-                    <img src="images/productos/caja.webp" alt="Caja kraft de Stick Together con el corazón rosa" class="product-image" loading="lazy" width="1200" height="1200">
-                    <img src="images/productos/caja-st.webp" alt="Caja del Stick Together Kit lista para regalar" class="product-image" loading="lazy" width="1024" height="1365">
-                </div>
-                <button class="carousel-btn prev" onclick="moveSlide(-1, true)" aria-label="Imagen anterior">❮</button>
-                <button class="carousel-btn next" onclick="moveSlide(1, true)" aria-label="Siguiente imagen">❯</button>
             </div>
         </div>
     </section>
@@ -1707,48 +1719,89 @@
 
     <!-- Los kits -->
     <section id="kits">
-        <h2 class="section-title">Nuestros kits, según con quién</h2>
-        <div class="kits-grid">
-            <div class="kit-card">
-                <h3>Kit de Parejas</h3>
-                <p class="kit-para">para vosotros dos</p>
+        <h2 class="section-title">Elige tu kit</h2>
+        <p class="kits-intro">Tres cajas, tres planes. La plastilina siempre es la excusa para hablar.</p>
+
+        <article class="kit-bloque">
+                <div class="carousel-wrapper kit-carousel" data-carousel>
+                    <div class="carousel-container">
+                        <img src="images/productos/caja.webp" alt="Caja kraft del Kit de Parejas con el corazón rosa" class="product-image">
+                        <img src="images/productos/12-colores.webp" alt="Los 12 colores de plastilina del kit" class="product-image" loading="lazy">
+                        <img src="images/productos/cartas.webp" alt="Cartas con los retos del Kit de Parejas" class="product-image" loading="lazy">
+                        <img src="images/productos/herramientas.webp" alt="Set de herramientas de madera para moldear" class="product-image" loading="lazy">
+                        <img src="images/productos/caja-st.webp" alt="Caja del Stick Together Kit lista para regalar" class="product-image" loading="lazy">
+                    </div>
+                    <button class="carousel-btn prev" data-prev aria-label="Imagen anterior">❮</button>
+                    <button class="carousel-btn next" data-next aria-label="Siguiente imagen">❯</button>
+                </div>
+            <div class="kit-info">
+                <span class="kit-tag disponible">A la venta</span>
+                <h3>Kit de Parejas — el clásico</h3>
+                <p class="kit-claim">El original, el que ya han hecho más de 160 parejas.</p>
                 <ul>
-                    <li>12 colores de plastilina</li>
                     <li>10 cartas con retos en pareja</li>
+                    <li>12 colores de plastilina blandita</li>
                     <li>Set de herramientas de madera</li>
-                    <li>2 llaveros para llevaros la figura</li>
+                    <li><strong>2 llaveros</strong> para llevaros la figura a todas partes</li>
                     <li>Caja kraft lista para regalar</li>
                 </ul>
-                <button onclick="irATienda()" class="btn" style="width: 100%;">Verlo en TikTok Shop</button>
+                <button onclick="irATienda()" class="btn">Comprarlo por 17,99 €</button>
+                <p class="kit-nota">Envío incluido · se abre en TikTok Shop</p>
             </div>
-            <div class="kit-card vol2">
-                <span class="kit-badge">Próximamente</span>
-                <img src="images/productos/pegatina-kit-parejas.webp" alt="Pegatina del Kit de Parejas: dos figuras de plastilina de la mano" class="kit-cover" loading="lazy" width="700" height="700">
-                <h3>Kit de Parejas Vol.2</h3>
-                <p class="kit-para">la nueva versión</p>
+        </article>
+
+        <article class="kit-bloque invertido vol2">
+                <div class="carousel-wrapper kit-carousel" data-carousel>
+                    <div class="carousel-container">
+                        <img src="images/productos/pegatina-kit-parejas.webp" alt="Pegatina del Kit de Parejas Vol.2" class="product-image">
+                        <img src="images/productos/vol2-carta1.webp" alt="Carta 1 del Vol.2: Mini tú" class="product-image" loading="lazy">
+                        <img src="images/productos/vol2-carta2.webp" alt="Carta 2 del Vol.2: Dulce tentación" class="product-image" loading="lazy">
+                        <img src="images/productos/vol2-carta3.webp" alt="Carta 3 del Vol.2: Emoji love" class="product-image" loading="lazy">
+                    </div>
+                    <button class="carousel-btn prev" data-prev aria-label="Imagen anterior">❮</button>
+                    <button class="carousel-btn next" data-next aria-label="Siguiente imagen">❯</button>
+                </div>
+            <div class="kit-info">
+                <span class="kit-tag">Próximamente</span>
+                <h3>Kit de Parejas Vol.2 — la cita perfecta</h3>
+                <p class="kit-claim">Los mismos materiales, retos nuevos y un final que se queda en casa.</p>
                 <ul>
-                    <li>12 cartas con retos nuevos</li>
-                    <li>Imán para pegar vuestra figura en la nevera</li>
-                    <li>12 colores de plastilina</li>
+                    <li><strong>12 cartas de retos nuevos</strong>, distintos a los del clásico</li>
+                    <li><strong>Imán</strong> para pegar vuestra figura en la nevera</li>
+                    <li>12 colores de plastilina blandita</li>
                     <li>Set de herramientas de madera</li>
                     <li>Caja kraft lista para regalar</li>
                 </ul>
-                <button class="btn btn-soon rosa" style="width: 100%;" disabled>Próximamente</button>
+                <button class="btn btn-soon rosa" disabled>Próximamente</button>
+                <p class="kit-nota">La última carta es «Ponedlo en la nevera»</p>
             </div>
-            <div class="kit-card amigos">
-                <span class="kit-badge">Próximamente</span>
-                <h3>Friends Pack</h3>
-                <p class="kit-para">para el grupo</p>
+        </article>
+
+        <article class="kit-bloque amigos">
+                <div class="carousel-wrapper kit-carousel" data-carousel>
+                    <div class="carousel-container">
+                        <img src="images/productos/friends-caja.webp" alt="Caja grande del Friends Pack llena de plastilina, cartas y herramientas" class="product-image">
+                        <img src="images/productos/friends-mesa.webp" alt="Grupo de amigos moldeando plastilina alrededor de una mesa" class="product-image" loading="lazy">
+                        <img src="images/productos/friends-nevera.webp" alt="Figuras de plastilina pegadas en la nevera como imanes" class="product-image" loading="lazy">
+                    </div>
+                    <button class="carousel-btn prev" data-prev aria-label="Imagen anterior">❮</button>
+                    <button class="carousel-btn next" data-next aria-label="Siguiente imagen">❯</button>
+                </div>
+            <div class="kit-info">
+                <span class="kit-tag naranja">Próximamente</span>
+                <h3>Friends Pack — para el grupo</h3>
+                <p class="kit-claim">La noche que van a recordar, con pruebas físicas de lo que pasó.</p>
                 <ul>
-                    <li>12 colores de plastilina</li>
-                    <li>10 cartas de retos para el grupo</li>
-                    <li>Antifaz incluido, para los retos a ciegas</li>
-                    <li>Pegatinas de regalo</li>
-                    <li>Set de herramientas de madera</li>
+                    <li><strong>48 bolsitas de plastilina</strong>, da para todo el grupo</li>
+                    <li>Retos con <strong>castigos y normas</strong></li>
+                    <li><strong>Más de 3 horas de juego</strong>, y se puede dividir en varias noches</li>
+                    <li><strong>Imanes</strong> para que cada uno se lleve su recuerdo</li>
+                    <li>Moldeadores de madera para todos</li>
                 </ul>
-                <button class="btn btn-soon" style="width: 100%;" disabled>Próximamente</button>
+                <button class="btn btn-soon" disabled>Próximamente</button>
+                <p class="kit-nota">Funciona entre amigos, hermanos o compañeros de piso</p>
             </div>
-        </div>
+        </article>
     </section>
 
     <!-- Hero/Landing (comprar) -->
@@ -1952,14 +2005,6 @@
             window.open(TIENDA_URL, '_blank', 'noopener');
         }
 
-        let currentSlide = 0;
-
-        let autoPlayInterval = null;
-        let touchStartX = 0;
-        let touchEndX = 0;
-        let touchStartY = 0;
-        let touchEndY = 0;
-
         function toggleGaleria() {
             const grid = document.getElementById('galeriaGrid');
             const btn = document.getElementById('galeriaToggle');
@@ -1978,104 +2023,66 @@
             parent.classList.toggle('active');
         }
 
-        function moveSlide(direction, isManual = false) {
-            const slides = document.querySelectorAll('.carousel-container img');
-            const totalSlides = slides.length;
+        // ---- Vídeo de portada: se carga solo en escritorio y sin "reducir movimiento" ----
+        (function() {
+            const video = document.getElementById('heroVideo');
+            if (!video) return;
+            if (!window.matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)').matches) return;
 
-            currentSlide += direction;
-            if (currentSlide < 0) currentSlide = totalSlides - 1;
-            if (currentSlide >= totalSlides) currentSlide = 0;
-
-            const carousel = document.querySelector('.carousel-container');
-            carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
-
-            // Si el usuario hace clic manualmente, detener auto-play
-            if (isManual && autoPlayInterval) {
-                clearInterval(autoPlayInterval);
-                autoPlayInterval = null;
-            }
-        }
-
-        // Configurar eventos de swipe para el carrusel
-        function setupCarouselSwipe() {
-            const carouselWrapper = document.querySelector('.carousel-wrapper');
-
-            if (!carouselWrapper) return;
-
-            carouselWrapper.addEventListener('touchstart', function(e) {
-                touchStartX = e.changedTouches[0].screenX;
-                touchStartY = e.changedTouches[0].screenY;
-            }, { passive: true });
-
-            carouselWrapper.addEventListener('touchend', function(e) {
-                touchEndX = e.changedTouches[0].screenX;
-                touchEndY = e.changedTouches[0].screenY;
-                handleSwipe();
-            }, { passive: true });
-
-            // También agregar soporte para mouse drag en desktop
-            let isDragging = false;
-            let startX = 0;
-
-            carouselWrapper.addEventListener('mousedown', function(e) {
-                isDragging = true;
-                startX = e.pageX;
-                carouselWrapper.style.cursor = 'grabbing';
+            [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(([clave, tipo]) => {
+                const source = document.createElement('source');
+                source.src = video.dataset[clave];
+                source.type = tipo;
+                video.appendChild(source);
             });
+            video.load();
+            video.play().catch(() => {});
+        })();
 
-            carouselWrapper.addEventListener('mousemove', function(e) {
-                if (!isDragging) return;
-                e.preventDefault();
-            });
+        // ---- Carruseles de producto (uno por kit, independientes) ----
+        function initCarruseles() {
+            document.querySelectorAll('[data-carousel]').forEach(wrapper => {
+                const pista = wrapper.querySelector('.carousel-container');
+                const slides = wrapper.querySelectorAll('.carousel-container img');
+                if (!pista || slides.length < 2) return;
 
-            carouselWrapper.addEventListener('mouseup', function(e) {
-                if (!isDragging) return;
-                isDragging = false;
-                carouselWrapper.style.cursor = 'grab';
+                let actual = 0;
+                let auto = setInterval(() => mover(1), 4500);
 
-                const endX = e.pageX;
-                const diff = startX - endX;
+                function pintar() {
+                    pista.style.transform = `translateX(-${actual * 100}%)`;
+                }
 
-                // Si el movimiento es mayor a 50px, cambiar de slide
-                if (Math.abs(diff) > 50) {
-                    if (diff > 0) {
-                        moveSlide(1, true); // Swipe left - next
-                    } else {
-                        moveSlide(-1, true); // Swipe right - prev
+                function mover(direccion, manual = false) {
+                    actual = (actual + direccion + slides.length) % slides.length;
+                    pintar();
+                    if (manual && auto) {
+                        clearInterval(auto);
+                        auto = null;
                     }
                 }
-            });
 
-            carouselWrapper.addEventListener('mouseleave', function() {
-                isDragging = false;
-                carouselWrapper.style.cursor = 'grab';
-            });
-        }
+                wrapper.querySelector('[data-prev]').addEventListener('click', () => mover(-1, true));
+                wrapper.querySelector('[data-next]').addEventListener('click', () => mover(1, true));
 
-        function handleSwipe() {
-            const diffX = touchStartX - touchEndX;
-            const diffY = touchStartY - touchEndY;
+                // Swipe en móvil
+                let x0 = 0, y0 = 0;
+                wrapper.addEventListener('touchstart', e => {
+                    x0 = e.changedTouches[0].screenX;
+                    y0 = e.changedTouches[0].screenY;
+                }, { passive: true });
 
-            // Solo procesar si el swipe horizontal es mayor que el vertical
-            if (Math.abs(diffX) > Math.abs(diffY)) {
-                // Mínimo de 50px para considerar un swipe
-                if (Math.abs(diffX) > 50) {
-                    if (diffX > 0) {
-                        // Swipe left - siguiente
-                        moveSlide(1, true);
-                    } else {
-                        // Swipe right - anterior
-                        moveSlide(-1, true);
+                wrapper.addEventListener('touchend', e => {
+                    const dx = x0 - e.changedTouches[0].screenX;
+                    const dy = y0 - e.changedTouches[0].screenY;
+                    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+                        mover(dx > 0 ? 1 : -1, true);
                     }
-                }
-            }
+                }, { passive: true });
+            });
         }
 
-        // Auto-rotar carrusel cada 4 segundos
-        autoPlayInterval = setInterval(() => moveSlide(1), 4000);
-
-        // Inicializar swipe cuando el DOM esté listo
-        setupCarouselSwipe();
+        initCarruseles();
 
         // Asignar evento a los botones de compra
         document.getElementById('checkout-button').addEventListener('click', irATienda);
