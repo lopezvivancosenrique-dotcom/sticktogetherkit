@@ -1130,11 +1130,14 @@
             nav ul {
                 gap: 0.25rem;
                 padding: 0;
+                flex-wrap: wrap;
+                justify-content: center;
+                row-gap: 0.2rem;
             }
 
             nav a {
-                font-size: 0.85rem;
-                padding: 0.5rem 0.75rem;
+                font-size: 0.8rem;
+                padding: 0.45rem 0.55rem;
                 border-radius: 6px;
             }
             
@@ -1382,22 +1385,17 @@
             text-align: center;
         }
 
+        /* En escritorio: rejilla fija, para no robarle el scroll a la página */
         .strip-scroll {
-            display: flex;
-            gap: 1.2rem;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            padding: 1.5rem max(1.5rem, calc(50vw - 600px)) 2rem;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 1.5rem 2rem;
         }
 
-        .strip-scroll::-webkit-scrollbar { display: none; }
-
         .strip-card {
-            flex: 0 0 auto;
-            width: 230px;
-            scroll-snap-align: center;
             border-radius: 20px;
             overflow: hidden;
             box-shadow: 0 10px 30px var(--shadow-lg);
@@ -1416,6 +1414,30 @@
         .strip-hint {
             font-size: 0.9rem;
             color: var(--text-secondary);
+            display: none;
+        }
+
+        /* En móvil: carrusel que se desliza con el dedo */
+        @media (max-width: 900px) {
+            .strip-hint { display: block; }
+
+            .strip-scroll {
+                display: flex;
+                gap: 1.2rem;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                padding: 1.5rem 1.2rem 2rem;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .strip-scroll::-webkit-scrollbar { display: none; }
+
+            .strip-card {
+                flex: 0 0 auto;
+                width: 200px;
+                scroll-snap-align: center;
+            }
         }
 
         /* ---------- Dos kits ---------- */
@@ -1531,7 +1553,6 @@
         @media (max-width: 768px) {
             .sticky-buy { display: flex; }
             body { padding-bottom: 4.5rem; }
-            .strip-card { width: 200px; }
             #kits { padding: 3rem 1.2rem; }
         }
 
