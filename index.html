@@ -223,39 +223,53 @@
 
         /* Hero/Benefits Section */
         .hero {
-            padding-top: 8rem;
+            padding-top: 6rem;
             text-align: center;
             min-height: 100vh;
+            max-width: none;
+            width: 100vw;
+            margin-left: calc(50% - 50vw);
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
-            background: 
-                radial-gradient(ellipse at top, rgba(255, 255, 255, 0.8) 0%, transparent 70%),
-                radial-gradient(ellipse at bottom, rgba(255, 248, 231, 0.9) 0%, transparent 70%);
+            overflow: hidden;
+            background-color: #F6D9D3;
+            background-image: url('images/hero/hero-desktop.webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
         }
 
-        .hero::before {
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 520px;
+            padding: 0 1rem;
+        }
+
+        /* Halo suave para que el texto se lea sobre la foto */
+        .hero-content::before {
             content: '';
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
-            opacity: 0.1;
+            width: 150%;
+            height: 135%;
             transform: translate(-50%, -50%);
-            animation: pulse 4s ease-in-out infinite;
+            background: radial-gradient(ellipse at center, rgba(255, 240, 240, 0.92) 0%, rgba(255, 240, 240, 0.75) 45%, transparent 72%);
+            z-index: -1;
+            animation: pulse 6s ease-in-out infinite;
         }
 
         @keyframes pulse {
             0%, 100% { transform: translate(-50%, -50%) scale(1); }
-            50% { transform: translate(-50%, -50%) scale(1.1); }
+            50% { transform: translate(-50%, -50%) scale(1.05); }
         }
 
         .logo {
             font-family: 'Caveat', cursive;
-            font-size: clamp(3.5rem, 8vw, 5.5rem);
+            font-size: clamp(3rem, 7vw, 4.5rem);
             font-weight: 700;
             color: var(--dark);
             margin-bottom: 1.5rem;
@@ -1123,13 +1137,20 @@
             /* Hero adjustments */
             .hero {
                 padding: 5rem 1rem 3rem;
-                min-height: auto;
+                min-height: 100svh;
+                background-image: url('images/hero/hero-mobile.webp');
             }
-            
-            .hero > div {
+
+            .hero-content {
                 width: 100%;
+                max-width: 340px;
             }
-            
+
+            .hero-content::before {
+                width: 165%;
+                height: 125%;
+            }
+
             .logo {
                 font-size: 2.75rem;
                 text-shadow: 1.5px 1.5px 0px rgba(233, 30, 99, 0.15);
@@ -1555,12 +1576,12 @@
 
     <!-- Hero -->
     <section class="hero">
-        <div>
+        <div class="hero-content">
             <h1 class="logo">Stick Together Kit</h1>
             <p class="tagline">Citas únicas sin salir de casa</p>
 
             <!-- CTA dentro del hero -->
-            <div style="max-width: 400px; margin: 6rem auto 0;">
+            <div style="max-width: 320px; margin: 2rem auto 0;">
                 <p style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 1rem; font-weight: 500;">
                     ¿Listo para reconectar?
                 </p>
