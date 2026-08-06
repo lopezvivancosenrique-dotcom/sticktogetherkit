@@ -242,24 +242,43 @@
         }
 
         .hero-content {
-            position: relative;
+            position: absolute;
+            left: 50%;
+            bottom: 10vh;
+            transform: translateX(-50%);
             z-index: 1;
-            max-width: 520px;
-            padding: 0 1rem;
+            width: min(520px, 92vw);
+            padding: 1.5rem 1rem 1rem;
         }
 
-        /* Halo suave para que el texto se lea sobre la foto */
-        .hero-content::before {
+        .hero-content .tagline {
+            color: var(--dark);
+            text-shadow: 0 1px 10px rgba(255, 245, 243, 0.9);
+        }
+
+        /* Velo inferior para que el texto se lea sobre la foto */
+        .hero::after {
             content: '';
             position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 150%;
-            height: 135%;
-            transform: translate(-50%, -50%);
-            background: radial-gradient(ellipse at center, rgba(255, 240, 240, 0.92) 0%, rgba(255, 240, 240, 0.75) 45%, transparent 72%);
-            z-index: -1;
-            animation: pulse 6s ease-in-out infinite;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 42%;
+            background: linear-gradient(to top, rgba(255, 243, 240, 0.97) 0%, rgba(255, 243, 240, 0.85) 30%, rgba(255, 243, 240, 0.4) 62%, transparent 100%);
+            pointer-events: none;
+        }
+
+        /* El nombre ya va dentro de la foto: se mantiene para SEO y lectores de pantalla */
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
 
         @keyframes pulse {
@@ -715,8 +734,37 @@
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 1.5rem;
+        }
+
+        /* Solo se ven 6; el resto se despliega con el botón */
+        .gallery-item[data-extra] { display: none; }
+        .gallery-grid.expandida .gallery-item[data-extra] { display: block; }
+
+        .gallery-toggle-wrap {
+            text-align: center;
+            margin-top: 2.5rem;
+        }
+
+        .gallery-toggle {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-toggle:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px var(--shadow);
         }
 
         .gallery-item {
@@ -763,7 +811,7 @@
 
         .gallery-item img {
             width: 100%;
-            height: 180px;
+            height: 260px;
             object-fit: cover;
             border-radius: 5px;
             cursor: pointer;
@@ -1577,14 +1625,11 @@
     <!-- Hero -->
     <section class="hero">
         <div class="hero-content">
-            <h1 class="logo">Stick Together Kit</h1>
-            <p class="tagline">Citas únicas sin salir de casa</p>
+            <h1 class="logo visually-hidden">Stick Together Kit</h1>
+            <p class="tagline" style="margin-bottom: 1.2rem;">Citas únicas sin salir de casa</p>
 
             <!-- CTA dentro del hero -->
-            <div style="max-width: 320px; margin: 2rem auto 0;">
-                <p style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 1rem; font-weight: 500;">
-                    ¿Listo para reconectar?
-                </p>
+            <div style="max-width: 320px; margin: 0 auto;">
                 <button onclick="irATienda()" class="btn" style="width: 100%; max-width: 300px;">
                     Comprar en TikTok Shop
                 </button>
@@ -1690,76 +1735,88 @@
     <section id="galeria">
         <h2 class="section-title">Galería de Inspiración</h2>
         <p style="text-align: center; margin-bottom: 2rem; font-size: 1.2rem;">Mirad lo que podéis crear juntos</p>
-        <div class="gallery-grid">
+        <div class="gallery-grid" id="galeriaGrid">
             <div class="gallery-item">
-                <img src="images/galeria/1.jpeg" alt="Creación de arcilla ejemplo 1" loading="lazy">
+                <img src="images/galeria/1.jpeg" alt="Dos figuras de plastilina abrazadas" loading="lazy">
             </div>
             <div class="gallery-item">
-                <img src="images/galeria/2.jpeg" alt="Creación de arcilla ejemplo 2" loading="lazy">
+                <img src="images/galeria/ia-pinguinos.webp" alt="Pareja de pingüinos de plastilina hechos a mano" loading="lazy">
             </div>
             <div class="gallery-item">
-                <img src="images/galeria/3.jpeg" alt="Creación de arcilla ejemplo 3" loading="lazy">
+                <img src="images/galeria/13.jpeg" alt="Dos pulpitos de plastilina, rosa y azul" loading="lazy">
             </div>
             <div class="gallery-item">
-                <img src="images/galeria/4.jpeg" alt="Creación de arcilla ejemplo 4" loading="lazy">
+                <img src="images/galeria/ia-gatos.webp" alt="Dos gatitos de plastilina dándose la patita" loading="lazy">
             </div>
             <div class="gallery-item">
-                <img src="images/galeria/5.jpeg" alt="Creación de arcilla ejemplo 5" loading="lazy">
+                <img src="images/galeria/6.jpeg" alt="Pareja de novios de plastilina" loading="lazy">
             </div>
             <div class="gallery-item">
-                <img src="images/galeria/6.jpeg" alt="Creación de arcilla ejemplo 6" loading="lazy">
+                <img src="images/galeria/ia-aguacates.webp" alt="Dos aguacates de plastilina con cara sonriente" loading="lazy">
             </div>
-            <div class="gallery-item">
-                <img src="images/galeria/7.jpeg" alt="Creación de arcilla ejemplo 7" loading="lazy">
+            <div class="gallery-item" data-extra>
+                <img src="images/galeria/2.jpeg" alt="Creación de plastilina de la comunidad 2" loading="lazy">
             </div>
-            <div class="gallery-item">
-                <img src="images/galeria/8.jpeg" alt="Creación de arcilla ejemplo 8" loading="lazy">
+            <div class="gallery-item" data-extra>
+                <img src="images/galeria/3.jpeg" alt="Creación de plastilina de la comunidad 3" loading="lazy">
             </div>
-            <div class="gallery-item">
-                <img src="images/galeria/9.jpeg" alt="Creación de arcilla ejemplo 9" loading="lazy">
+            <div class="gallery-item" data-extra>
+                <img src="images/galeria/4.jpeg" alt="Creación de plastilina de la comunidad 4" loading="lazy">
             </div>
-            <div class="gallery-item">
-                <img src="images/galeria/10.jpeg" alt="Creación de arcilla ejemplo 10" loading="lazy">
+            <div class="gallery-item" data-extra>
+                <img src="images/galeria/5.jpeg" alt="Creación de plastilina de la comunidad 5" loading="lazy">
             </div>
-            <div class="gallery-item">
-                <img src="images/galeria/11.jpeg" alt="Creación de arcilla ejemplo 11" loading="lazy">
+            <div class="gallery-item" data-extra>
+                <img src="images/galeria/7.jpeg" alt="Creación de plastilina de la comunidad 7" loading="lazy">
             </div>
-            <div class="gallery-item">
-                <img src="images/galeria/12.jpeg" alt="Creación de arcilla ejemplo 12" loading="lazy">
+            <div class="gallery-item" data-extra>
+                <img src="images/galeria/8.jpeg" alt="Creación de plastilina de la comunidad 8" loading="lazy">
             </div>
-            <div class="gallery-item">
-                <img src="images/galeria/13.jpeg" alt="Creación de arcilla ejemplo 13" loading="lazy">
+            <div class="gallery-item" data-extra>
+                <img src="images/galeria/9.jpeg" alt="Creación de plastilina de la comunidad 9" loading="lazy">
             </div>
-            <div class="gallery-item">
-                <img src="images/galeria/14.jpeg" alt="Creación de arcilla ejemplo 14" loading="lazy">
+            <div class="gallery-item" data-extra>
+                <img src="images/galeria/10.jpeg" alt="Creación de plastilina de la comunidad 10" loading="lazy">
             </div>
-            <div class="gallery-item">
-                <img src="images/galeria/15.jpeg" alt="Creación de arcilla ejemplo 15" loading="lazy">
+            <div class="gallery-item" data-extra>
+                <img src="images/galeria/11.jpeg" alt="Creación de plastilina de la comunidad 11" loading="lazy">
             </div>
-            <div class="gallery-item">
-                <img src="images/galeria/16.jpeg" alt="Creación de arcilla ejemplo 16" loading="lazy">
+            <div class="gallery-item" data-extra>
+                <img src="images/galeria/12.jpeg" alt="Creación de plastilina de la comunidad 12" loading="lazy">
             </div>
-            <div class="gallery-item">
-                <img src="images/galeria/17.jpeg" alt="Creación de arcilla ejemplo 17" loading="lazy">
+            <div class="gallery-item" data-extra>
+                <img src="images/galeria/14.jpeg" alt="Creación de plastilina de la comunidad 14" loading="lazy">
             </div>
-            <div class="gallery-item">
-                <img src="images/galeria/18.jpeg" alt="Creación de arcilla ejemplo 18" loading="lazy">
+            <div class="gallery-item" data-extra>
+                <img src="images/galeria/15.jpeg" alt="Creación de plastilina de la comunidad 15" loading="lazy">
             </div>
-            <div class="gallery-item">
-                <img src="images/galeria/19.jpeg" alt="Creación de arcilla ejemplo 19" loading="lazy">
+            <div class="gallery-item" data-extra>
+                <img src="images/galeria/16.jpeg" alt="Creación de plastilina de la comunidad 16" loading="lazy">
             </div>
-            <div class="gallery-item">
-                <img src="images/galeria/20.jpeg" alt="Creación de arcilla ejemplo 20" loading="lazy">
+            <div class="gallery-item" data-extra>
+                <img src="images/galeria/17.jpeg" alt="Creación de plastilina de la comunidad 17" loading="lazy">
             </div>
-            <div class="gallery-item">
-                <img src="images/galeria/21.jpeg" alt="Creación de arcilla ejemplo 21" loading="lazy">
+            <div class="gallery-item" data-extra>
+                <img src="images/galeria/18.jpeg" alt="Creación de plastilina de la comunidad 18" loading="lazy">
             </div>
-            <div class="gallery-item">
-                <img src="images/galeria/22.jpeg" alt="Creación de arcilla ejemplo 22" loading="lazy">
+            <div class="gallery-item" data-extra>
+                <img src="images/galeria/19.jpeg" alt="Creación de plastilina de la comunidad 19" loading="lazy">
             </div>
-            <div class="gallery-item">
-                <img src="images/galeria/23.jpeg" alt="Creación de arcilla ejemplo 23" loading="lazy">
+            <div class="gallery-item" data-extra>
+                <img src="images/galeria/20.jpeg" alt="Creación de plastilina de la comunidad 20" loading="lazy">
             </div>
+            <div class="gallery-item" data-extra>
+                <img src="images/galeria/21.jpeg" alt="Creación de plastilina de la comunidad 21" loading="lazy">
+            </div>
+            <div class="gallery-item" data-extra>
+                <img src="images/galeria/22.jpeg" alt="Creación de plastilina de la comunidad 22" loading="lazy">
+            </div>
+            <div class="gallery-item" data-extra>
+                <img src="images/galeria/23.jpeg" alt="Creación de plastilina de la comunidad 23" loading="lazy">
+            </div>
+        </div>
+        <div class="gallery-toggle-wrap">
+            <button type="button" class="gallery-toggle" id="galeriaToggle" onclick="toggleGaleria()" aria-expanded="false" aria-controls="galeriaGrid">Ver las 26 creaciones</button>
         </div>
     </section>
 
@@ -1882,6 +1939,19 @@
         let touchEndX = 0;
         let touchStartY = 0;
         let touchEndY = 0;
+
+        function toggleGaleria() {
+            const grid = document.getElementById('galeriaGrid');
+            const btn = document.getElementById('galeriaToggle');
+            const abierta = grid.classList.toggle('expandida');
+
+            btn.textContent = abierta ? 'Ver menos' : 'Ver las 26 creaciones';
+            btn.setAttribute('aria-expanded', abierta ? 'true' : 'false');
+
+            if (!abierta) {
+                document.getElementById('galeria').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
 
         function toggleFAQ(element) {
             const parent = element.parentElement;
