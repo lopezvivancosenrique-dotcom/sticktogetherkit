@@ -400,10 +400,8 @@
         }
 
         .product-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 4rem;
-            align-items: center;
+            display: flex;
+            justify-content: center;
         }
 
         .carousel-wrapper {
@@ -419,7 +417,9 @@
             -moz-user-select: none;
             -ms-user-select: none;
             box-sizing: border-box;
-            height: 500px;
+            height: min(660px, 76vh);
+            aspect-ratio: 820 / 1450;
+            max-width: 100%;
         }
 
         .carousel-wrapper:active {
@@ -463,32 +463,6 @@
 
         .carousel-btn.prev { left: 15px; }
         .carousel-btn.next { right: 15px; }
-
-        .product-features {
-            list-style: none;
-            padding: 0;
-        }
-
-        .product-features li {
-            margin-bottom: 1rem;
-            padding: 1rem 1rem 1rem 1.5rem;
-            position: relative;
-            font-size: 1rem;
-            color: var(--dark);
-            font-weight: 400;
-            line-height: 1.5;
-            background: rgba(255, 255, 255, 0.5);
-            border-radius: 8px;
-            border-left: 3px solid var(--primary);
-            transition: all 0.3s ease;
-        }
-
-        .product-features li:hover {
-            background: rgba(255, 255, 255, 0.8);
-            border-left-width: 4px;
-            transform: translateX(5px);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-        }
 
         .product-info {
             margin-top: 2rem;
@@ -1211,26 +1185,12 @@
                 border-radius: 30px 30px 0 0;
             }
 
-            .product-content {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
             .carousel-wrapper {
                 margin: 0 auto;
-                max-width: 100%;
-                height: 350px;
+                width: min(100%, 78vh * 0.5655);
+                height: auto;
             }
-            
-            .product-features {
-                padding: 0;
-            }
-            
-            .product-features li {
-                font-size: 1rem;
-                padding-left: 2rem;
-            }
-            
+
             .product-info {
                 padding: 1rem;
                 margin: 1rem 0;
@@ -1379,64 +1339,50 @@
             }
         }
 
-        /* ---------- Tira de TikTok ---------- */
-        #tiktok-strip {
+        /* ---------- Reseñas de TikTok Shop ---------- */
+        #resenas {
             padding: 4rem 0 3rem;
             text-align: center;
         }
 
-        /* En escritorio: rejilla fija, para no robarle el scroll a la página */
-        .strip-scroll {
+        .resenas-hint {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .resenas-grid {
             display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 1rem;
-            max-width: 1200px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            align-items: start;
+            max-width: 900px;
             margin: 0 auto;
             padding: 1.5rem 1.5rem 2rem;
         }
 
-        .strip-card {
-            border-radius: 20px;
+        .resena-card {
+            margin: 0;
+            border-radius: 18px;
             overflow: hidden;
+            background: var(--white);
             box-shadow: 0 10px 30px var(--shadow-lg);
             transition: transform 0.3s ease;
-            background: var(--white);
         }
 
-        .strip-card:hover { transform: translateY(-6px); }
+        .resena-card:hover { transform: translateY(-6px); }
 
-        .strip-card img {
+        .resena-card img {
             display: block;
             width: 100%;
             height: auto;
         }
 
-        .strip-hint {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            display: none;
-        }
-
-        /* En móvil: carrusel que se desliza con el dedo */
-        @media (max-width: 900px) {
-            .strip-hint { display: block; }
-
-            .strip-scroll {
-                display: flex;
+        @media (max-width: 700px) {
+            .resenas-grid {
+                grid-template-columns: 1fr;
                 gap: 1.2rem;
-                overflow-x: auto;
-                scroll-snap-type: x mandatory;
-                padding: 1.5rem 1.2rem 2rem;
-                -webkit-overflow-scrolling: touch;
-                scrollbar-width: none;
-            }
-
-            .strip-scroll::-webkit-scrollbar { display: none; }
-
-            .strip-card {
-                flex: 0 0 auto;
-                width: 200px;
-                scroll-snap-align: center;
+                padding: 1.2rem 1.2rem 2rem;
             }
         }
 
@@ -1460,9 +1406,39 @@
             box-shadow: 0 10px 30px var(--shadow);
             text-align: left;
             border-top: 5px solid var(--primary);
+            position: relative;
         }
 
         .kit-card.amigos { border-top-color: #E8541A; }
+
+        .kit-badge {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.2rem;
+            background: #E8541A;
+            color: var(--white);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+        }
+
+        .btn.btn-soon {
+            background: transparent;
+            color: #E8541A;
+            border: 2px solid #E8541A;
+            cursor: default;
+            box-shadow: none;
+        }
+
+        .btn.btn-soon:hover {
+            background: transparent;
+            color: #E8541A;
+            transform: none;
+            box-shadow: none;
+        }
 
         .kit-card h3 {
             font-family: 'Playfair Display', serif;
@@ -1606,23 +1582,15 @@
         <div class="product-content">
             <div class="carousel-wrapper">
                 <div class="carousel-container">
-                    <img src="images/productos/producto1.jpg" alt="Stick Together Kit completo con arcilla y cartas creativas" class="product-image" loading="lazy">
-                    <img src="images/productos/producto2.jpg" alt="Contenido del kit creativo para parejas" class="product-image" loading="lazy">
-                    <img src="images/productos/producto3.jpg" alt="Kit abierto mostrando herramientas y materiales" class="product-image" loading="lazy">
-                    <img src="images/productos/producto4.jpg" alt="Kit con todos los accesorios incluidos" class="product-image" loading="lazy">
+                    <img src="images/tiktok/kit-parejas.webp" alt="Caja del Kit de Parejas de Stick Together" class="product-image" width="820" height="1450">
+                    <img src="images/tiktok/12-colores.webp" alt="Los 12 colores de plastilina del kit" class="product-image" loading="lazy" width="820" height="1450">
+                    <img src="images/tiktok/reto-cartas.webp" alt="Cartas con retos del Stick Together Kit" class="product-image" loading="lazy" width="820" height="1450">
+                    <img src="images/tiktok/herramientas.webp" alt="Herramientas de madera para moldear la plastilina" class="product-image" loading="lazy" width="820" height="1450">
+                    <img src="images/tiktok/cita-en-casa.webp" alt="Pareja creando figuras de plastilina en casa" class="product-image" loading="lazy" width="820" height="1450">
+                    <img src="images/tiktok/momentos.webp" alt="Caja kraft de Stick Together con el corazón rosa" class="product-image" loading="lazy" width="820" height="1450">
                 </div>
                 <button class="carousel-btn prev" onclick="moveSlide(-1, true)" aria-label="Imagen anterior">❮</button>
                 <button class="carousel-btn next" onclick="moveSlide(1, true)" aria-label="Siguiente imagen">❯</button>
-            </div>
-            <div>
-                <ul class="product-features">
-                    <li style="--i: 0;">12 colores de plastilina blandita, lista para moldear</li>
-                    <li style="--i: 1;">6 cartas con retos para hacer juntos</li>
-                    <li style="--i: 2;">Set de herramientas de madera para dar forma</li>
-                    <li style="--i: 3;">2 llaveros para llevaros lo que hagáis</li>
-                    <li style="--i: 4;">Caja kraft lista para regalar, sin envolver nada</li>
-                    <li style="--i: 5;">Materiales 100% seguros y no tóxicos</li>
-                </ul>
             </div>
         </div>
     </section>
@@ -1635,17 +1603,15 @@
         <span class="modal-nav modal-next" onclick="changeImage(1)">❯</span>
     </div>
 
-    <!-- Tira de creatividades TikTok -->
-    <section id="tiktok-strip">
-        <h2 class="section-title">Así es por dentro</h2>
-        <p class="strip-hint">Desliza para verlo →</p>
-        <div class="strip-scroll">
-            <div class="strip-card"><img src="images/tiktok/momentos.webp" alt="Caja kraft de Stick Together con el corazón rosa" loading="lazy" width="820" height="1450"></div>
-            <div class="strip-card"><img src="images/tiktok/cita-en-casa.webp" alt="Pareja creando figuras de plastilina en casa" loading="lazy" width="820" height="1450"></div>
-            <div class="strip-card"><img src="images/tiktok/12-colores.webp" alt="Los 12 colores de plastilina del kit" loading="lazy" width="820" height="1450"></div>
-            <div class="strip-card"><img src="images/tiktok/reto-cartas.webp" alt="Cartas con retos del Stick Together Kit" loading="lazy" width="820" height="1450"></div>
-            <div class="strip-card"><img src="images/tiktok/herramientas.webp" alt="Herramientas de madera para moldear la plastilina" loading="lazy" width="820" height="1450"></div>
-            <div class="strip-card"><img src="images/tiktok/kit-parejas.webp" alt="Caja del Kit de Parejas de Stick Together" loading="lazy" width="820" height="1450"></div>
+    <!-- Reseñas reales de TikTok Shop + social proof -->
+    <section id="resenas">
+        <h2 class="section-title">Lo que dicen quienes ya lo tienen</h2>
+        <p class="resenas-hint">Reseñas reales de compradores en TikTok Shop</p>
+        <div class="resenas-grid">
+            <figure class="resena-card"><img src="images/resenas/resena1.webp" alt="Reseña de 5 estrellas: la idea me ha parecido súper original y está todo cuidado al detalle" loading="lazy" width="900" height="572"></figure>
+            <figure class="resena-card"><img src="images/resenas/resena3.webp" alt="Reseña: me lo he pasado muy bien haciendo figuritas con mi pareja" loading="lazy" width="900" height="643"></figure>
+            <figure class="resena-card"><img src="images/resenas/resena2.webp" alt="Reseña de 5 estrellas: lo pasamos genial y el envío súper rápido" loading="lazy" width="900" height="581"></figure>
+            <figure class="resena-card"><img src="images/resenas/resena4.webp" alt="Reseña de 5 estrellas: casi me parto, pasamos un rato en grande" loading="lazy" width="900" height="868"></figure>
         </div>
         <div class="social-proof">
             <div><strong>+3.400</strong><span>nos siguen en TikTok</span></div>
@@ -1671,16 +1637,17 @@
                 <button onclick="irATienda()" class="btn" style="width: 100%;">Verlo en TikTok Shop</button>
             </div>
             <div class="kit-card amigos">
+                <span class="kit-badge">Próximamente</span>
                 <h3>Friends Pack</h3>
                 <p class="kit-para">para el grupo</p>
                 <ul>
                     <li>12 colores de plastilina</li>
-                    <li>Caja grande, para repartir y liarla</li>
+                    <li>10 cartas de retos para el grupo</li>
+                    <li>Antifaz incluido, para los retos a ciegas</li>
+                    <li>Pegatinas de regalo</li>
                     <li>Set de herramientas de madera</li>
-                    <li>2 llaveros y 1 imán de nevera</li>
-                    <li>Porque las mejores noches con amigos no necesitan pantallas</li>
                 </ul>
-                <button onclick="irATienda()" class="btn" style="width: 100%;">Verlo en TikTok Shop</button>
+                <button class="btn btn-soon" style="width: 100%;" disabled>Próximamente</button>
             </div>
         </div>
     </section>
@@ -1832,7 +1799,7 @@
                     <span>+</span>
                 </div>
                 <div class="faq-answer">
-                    <p>Para eso está el Friends Pack: la misma idea, caja más grande y el tono de una noche con amigos. Funciona igual de bien entre hermanos, compañeras de piso o el grupo de siempre.</p>
+                    <p>Para eso está el Friends Pack, que llega muy pronto: la misma idea con 10 cartas de retos, antifaz y pegatinas de regalo, con el tono de una noche con amigos. Funciona igual de bien entre hermanos, compañeras de piso o el grupo de siempre.</p>
                 </div>
             </div>
         </div>
