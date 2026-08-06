@@ -3,23 +3,28 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
     <url>
         <loc>https://sticktogetherkit.com/</loc>
-        <lastmod>2025-01-26</lastmod>
+        <lastmod>2026-08-06</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
         <image:image>
-            <image:loc>https://sticktogetherkit.com/producto1.jpeg</image:loc>
-            <image:title>Stick Together Kit - Kit Creativo para Parejas</image:title>
-            <image:caption>Kit completo con plastilina premium y actividades para parejas</image:caption>
+            <image:loc>https://sticktogetherkit.com/images/productos/producto1.jpg</image:loc>
+            <image:title>Stick Together Kit - Retos con plastilina para parejas</image:title>
+            <image:caption>Kit completo con 12 colores de plastilina, cartas de retos y herramientas</image:caption>
         </image:image>
         <image:image>
-            <image:loc>https://sticktogetherkit.com/producto2.jpeg</image:loc>
+            <image:loc>https://sticktogetherkit.com/images/productos/producto2.jpg</image:loc>
             <image:title>Contenido del Stick Together Kit</image:title>
             <image:caption>Vista del contenido completo del kit creativo</image:caption>
         </image:image>
         <image:image>
-            <image:loc>https://sticktogetherkit.com/producto3.jpeg</image:loc>
+            <image:loc>https://sticktogetherkit.com/images/productos/producto3.jpg</image:loc>
             <image:title>Kit abierto con herramientas</image:title>
             <image:caption>Kit abierto mostrando todas las herramientas incluidas</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://sticktogetherkit.com/images/tiktok/momentos.webp</image:loc>
+            <image:title>Caja kraft de Stick Together</image:title>
+            <image:caption>La caja del kit, lista para regalar</image:caption>
         </image:image>
     </url>
 </urlset>

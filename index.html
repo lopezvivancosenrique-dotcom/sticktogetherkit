@@ -2,39 +2,40 @@
 <html lang="es">
 <head>
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- SEO Meta Tags -->
-    <title>Stick Together Kit - Kit Creativo para Parejas | Reconecta sin Pantallas</title>
-    <meta name="description" content="Kit creativo para parejas con arcilla premium y actividades diseñadas para reconectar sin pantallas. Perfecto para aniversarios y San Valentín. Envío gratis. Solo 24,99€">
-    <meta name="keywords" content="kit parejas, regalo parejas, actividades parejas, sin pantallas, arcilla premium, regalo aniversario, regalo san valentín, momentos en pareja, kit creativo">
+    <title>Stick Together Kit - Retos con plastilina para parejas y amigos | 17,99€</title>
+    <meta name="description" content="Kit de retos con plastilina para hacer en pareja o con amigos. 12 colores, cartas de retos y herramientas para moldear. 17,99€ en TikTok Shop, envío incluido.">
+    <meta name="keywords" content="kit parejas, kit amigos, regalo parejas, regalo amigas, actividades parejas, sin pantallas, plastilina, regalo aniversario, regalo san valentín, regalo original, tiktok shop">
     <meta name="author" content="Stick Together Kit">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://sticktogetherkit.com/">
-    
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sticktogetherkit.com/">
-    <meta property="og:title" content="Stick Together Kit - Kit Creativo para Parejas">
-    <meta property="og:description" content="Reconecta con tu pareja a través de la creatividad. Kit con arcilla premium y actividades diseñadas para crear momentos únicos sin pantallas.">
+    <meta property="og:title" content="Stick Together Kit - Retos con plastilina para parejas y amigos">
+    <meta property="og:description" content="La plastilina es la excusa para hablar. Kit de retos para hacer en pareja o con amigos, 17,99€ en TikTok Shop.">
     <meta property="og:image" content="https://sticktogetherkit.com/images/productos/producto1.jpg">
     <meta property="og:locale" content="es_ES">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://sticktogetherkit.com/">
-    <meta property="twitter:title" content="Stick Together Kit - Kit Creativo para Parejas">
-    <meta property="twitter:description" content="Reconecta con tu pareja sin pantallas. Kit creativo con actividades diseñadas para fortalecer vínculos. Envío gratis.">
+    <meta property="twitter:title" content="Stick Together Kit - Retos con plastilina para parejas y amigos">
+    <meta property="twitter:description" content="La plastilina es la excusa para hablar. Kit de retos para hacer en pareja o con amigos, 17,99€ en TikTok Shop.">
     <meta property="twitter:image" content="https://sticktogetherkit.com/images/productos/producto1.jpg">
-    
+
     <!-- Schema.org JSON-LD -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Product",
         "name": "Stick Together Kit",
-        "description": "Kit para salvar relaciones de la rutina mortal. 3 sesiones de 90 minutos sin pantallas para reconectar con tu pareja como al principio.",
+        "description": "Kit de retos con plastilina para hacer en pareja o con amigos: 12 colores de plastilina, cartas con retos, set de herramientas para moldear y 2 llaveros para llevarte lo que hagáis.",
         "image": [
             "https://sticktogetherkit.com/images/productos/producto1.jpg",
             "https://sticktogetherkit.com/images/productos/producto2.jpg",
@@ -47,17 +48,20 @@
         },
         "offers": {
             "@type": "Offer",
-            "url": "https://sticktogetherkit.com/",
+            "url": "https://www.tiktok.com/@sticktogetherkit",
             "priceCurrency": "EUR",
-            "price": "24.99",
-            "priceValidUntil": "2025-12-31",
-            "availability": "https://schema.org/InStock"
+            "price": "17.99",
+            "priceValidUntil": "2027-12-31",
+            "availability": "https://schema.org/InStock",
+            "seller": {
+                "@type": "Organization",
+                "name": "Stick Together Kit en TikTok Shop"
+            }
         }
     }
     </script>
-    
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-    <script src="https://js.stripe.com/v3/"></script>
     <!-- Version 2.0 - Fixed background animations -->
     <style>
         * {
@@ -1372,6 +1376,165 @@
             }
         }
 
+        /* ---------- Tira de TikTok ---------- */
+        #tiktok-strip {
+            padding: 4rem 0 3rem;
+            text-align: center;
+        }
+
+        .strip-scroll {
+            display: flex;
+            gap: 1.2rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 1.5rem max(1.5rem, calc(50vw - 600px)) 2rem;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .strip-scroll::-webkit-scrollbar { display: none; }
+
+        .strip-card {
+            flex: 0 0 auto;
+            width: 230px;
+            scroll-snap-align: center;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow-lg);
+            transition: transform 0.3s ease;
+            background: var(--white);
+        }
+
+        .strip-card:hover { transform: translateY(-6px); }
+
+        .strip-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .strip-hint {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* ---------- Dos kits ---------- */
+        #kits {
+            padding: 4rem 1.5rem;
+        }
+
+        .kits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 2.5rem auto 0;
+        }
+
+        .kit-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 2.2rem 1.8rem;
+            box-shadow: 0 10px 30px var(--shadow);
+            text-align: left;
+            border-top: 5px solid var(--primary);
+        }
+
+        .kit-card.amigos { border-top-color: #E8541A; }
+
+        .kit-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .kit-card .kit-para {
+            font-family: 'Caveat', cursive;
+            font-size: 1.35rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .kit-card.amigos .kit-para { color: #E8541A; }
+
+        .kit-card ul {
+            list-style: none;
+            margin: 0 0 1.5rem;
+        }
+
+        .kit-card ul li {
+            padding: 0.4rem 0 0.4rem 1.6rem;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .kit-card ul li::before {
+            content: '♥';
+            position: absolute;
+            left: 0;
+            color: var(--primary-light);
+        }
+
+        .kit-card.amigos ul li::before { content: '★'; color: #FFC839; }
+
+        /* ---------- Prueba social ---------- */
+        .social-proof {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            margin: 2.5rem auto 0;
+        }
+
+        .social-proof div { text-align: center; }
+
+        .social-proof strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .social-proof span {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* ---------- Barra fija de compra en móvil ---------- */
+        .sticky-buy {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 900;
+            padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 -4px 20px var(--shadow-lg);
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sticky-buy .sticky-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            white-space: nowrap;
+        }
+
+        .sticky-buy .btn {
+            flex: 1;
+            padding: 0.9rem 1rem;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .sticky-buy { display: flex; }
+            body { padding-bottom: 4.5rem; }
+            .strip-card { width: 200px; }
+            #kits { padding: 3rem 1.2rem; }
+        }
+
     </style>
 </head>
 <body>
@@ -1388,6 +1551,7 @@
     <nav>
         <ul>
             <li><a href="#producto">Qué Incluye</a></li>
+            <li><a href="#kits">Los Kits</a></li>
             <li><a href="#inicio">Comprar</a></li>
             <li><a href="#galeria">Galería</a></li>
             <li><a href="#faq">FAQ</a></li>
@@ -1405,9 +1569,12 @@
                 <p style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 1rem; font-weight: 500;">
                     ¿Listo para reconectar?
                 </p>
-                <button onclick="processCheckout(event)" class="btn" style="width: 100%; max-width: 300px;">
-                    Comprar ahora
+                <button onclick="irATienda()" class="btn" style="width: 100%; max-width: 300px;">
+                    Comprar en TikTok Shop
                 </button>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.8rem;">
+                    17,99 € · envío incluido
+                </p>
             </div>
         </div>
     </section>
@@ -1428,11 +1595,12 @@
             </div>
             <div>
                 <ul class="product-features">
-                    <li style="--i: 0;">12 colores de arcilla premium de alta calidad</li>
-                    <li style="--i: 1;">10 cartas con retos creativos para parejas</li>
-                    <li style="--i: 2;">Set completo de herramientas para moldear</li>
-                    <li style="--i: 3;">Caja craft perfecta para regalo</li>
-                    <li style="--i: 4;">Materiales 100% seguros y no tóxicos</li>
+                    <li style="--i: 0;">12 colores de plastilina blandita, lista para moldear</li>
+                    <li style="--i: 1;">6 cartas con retos para hacer juntos</li>
+                    <li style="--i: 2;">Set de herramientas de madera para dar forma</li>
+                    <li style="--i: 3;">2 llaveros para llevaros lo que hagáis</li>
+                    <li style="--i: 4;">Caja kraft lista para regalar, sin envolver nada</li>
+                    <li style="--i: 5;">Materiales 100% seguros y no tóxicos</li>
                 </ul>
             </div>
         </div>
@@ -1446,6 +1614,56 @@
         <span class="modal-nav modal-next" onclick="changeImage(1)">❯</span>
     </div>
 
+    <!-- Tira de creatividades TikTok -->
+    <section id="tiktok-strip">
+        <h2 class="section-title">Así es por dentro</h2>
+        <p class="strip-hint">Desliza para verlo →</p>
+        <div class="strip-scroll">
+            <div class="strip-card"><img src="images/tiktok/momentos.webp" alt="Caja kraft de Stick Together con el corazón rosa" loading="lazy" width="820" height="1450"></div>
+            <div class="strip-card"><img src="images/tiktok/cita-en-casa.webp" alt="Pareja creando figuras de plastilina en casa" loading="lazy" width="820" height="1450"></div>
+            <div class="strip-card"><img src="images/tiktok/12-colores.webp" alt="Los 12 colores de plastilina del kit" loading="lazy" width="820" height="1450"></div>
+            <div class="strip-card"><img src="images/tiktok/reto-cartas.webp" alt="Cartas con retos del Stick Together Kit" loading="lazy" width="820" height="1450"></div>
+            <div class="strip-card"><img src="images/tiktok/herramientas.webp" alt="Herramientas de madera para moldear la plastilina" loading="lazy" width="820" height="1450"></div>
+            <div class="strip-card"><img src="images/tiktok/kit-parejas.webp" alt="Caja del Kit de Parejas de Stick Together" loading="lazy" width="820" height="1450"></div>
+        </div>
+        <div class="social-proof">
+            <div><strong>+3.400</strong><span>nos siguen en TikTok</span></div>
+            <div><strong>+160</strong><span>kits ya enviados</span></div>
+            <div><strong>46,8 K</strong><span>me gusta en nuestros vídeos</span></div>
+        </div>
+    </section>
+
+    <!-- Los dos kits -->
+    <section id="kits">
+        <h2 class="section-title">Dos kits, según con quién</h2>
+        <div class="kits-grid">
+            <div class="kit-card">
+                <h3>Kit de Parejas</h3>
+                <p class="kit-para">para vosotros dos</p>
+                <ul>
+                    <li>12 colores de plastilina</li>
+                    <li>6 cartas con retos en pareja</li>
+                    <li>Set de herramientas de madera</li>
+                    <li>2 llaveros para llevaros la figura</li>
+                    <li>Caja kraft lista para regalar</li>
+                </ul>
+                <button onclick="irATienda()" class="btn" style="width: 100%;">Verlo en TikTok Shop</button>
+            </div>
+            <div class="kit-card amigos">
+                <h3>Friends Pack</h3>
+                <p class="kit-para">para el grupo</p>
+                <ul>
+                    <li>12 colores de plastilina</li>
+                    <li>Caja grande, para repartir y liarla</li>
+                    <li>Set de herramientas de madera</li>
+                    <li>2 llaveros y 1 imán de nevera</li>
+                    <li>Porque las mejores noches con amigos no necesitan pantallas</li>
+                </ul>
+                <button onclick="irATienda()" class="btn" style="width: 100%;">Verlo en TikTok Shop</button>
+            </div>
+        </div>
+    </section>
+
     <!-- Hero/Landing (comprar) -->
     <section id="inicio">
         <div>
@@ -1453,9 +1671,11 @@
             <p style="font-size: 1.3rem; margin-bottom: 2rem;">
                 Tiempo de calidad, risas y conversaciones reales
             </p>
-            <p class="price" id="price-display">Cargando...</p>
-            <button id="checkout-button" class="btn">Conseguir Mi Kit</button>
-            <div id="error-message" class="error-message"></div>
+            <p class="price" id="price-display">17,99 €</p>
+            <button id="checkout-button" class="btn">Comprar en TikTok Shop</button>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 1rem;">
+                Se abre en TikTok Shop, donde vendemos todos nuestros kits
+            </p>
         </div>
     </section>
 
@@ -1569,11 +1789,29 @@
             </div>
             <div class="faq-item">
                 <div class="faq-question" onclick="toggleFAQ(this)">
+                    ¿Dónde se compra?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>En nuestra tienda de TikTok Shop. Al darle a cualquier botón de comprar te llevamos directo a la ficha del kit, con el pago y el envío gestionados por TikTok.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
                     ¿Cuándo me llega?
                     <span>+</span>
                 </div>
                 <div class="faq-answer">
                     <p>En 2-4 días laborables. Justo a tiempo para vuestra próxima noche libre.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    ¿Sirve si no somos pareja?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Para eso está el Friends Pack: la misma idea, caja más grande y el tono de una noche con amigos. Funciona igual de bien entre hermanos, compañeras de piso o el grupo de siempre.</p>
                 </div>
             </div>
         </div>
@@ -1584,18 +1822,19 @@
         <h2>Una cita única esperándoos</h2>
         <p>Sin reservas, sin desplazamientos, sin complicaciones</p>
         <button class="btn" id="checkout-button-bottom">
-            <span id="cta-button-text">Quiero Mi Kit - Cargando...</span>
+            <span id="cta-button-text">Quiero Mi Kit - 17,99 €</span>
         </button>
     </section>
+
+    <!-- Barra fija de compra (móvil) -->
+    <div class="sticky-buy">
+        <span class="sticky-price">17,99 €</span>
+        <button class="btn" onclick="irATienda()">Comprar en TikTok Shop</button>
+    </div>
 
     <!-- Footer -->
     <footer>
         <div class="social-links">
-            <a href="https://facebook.com/sticktogetherkit" class="facebook" title="Síguenos en Facebook" aria-label="Facebook">
-                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                </svg>
-            </a>
             <a href="https://instagram.com/sticktogetherkit" class="instagram" title="Síguenos en Instagram" aria-label="Instagram">
                 <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1112.324 0 6.162 6.162 0 01-12.324 0zM12 16a4 4 0 110-8 4 4 0 010 8zm4.965-10.405a1.44 1.44 0 112.881.001 1.44 1.44 0 01-2.881-.001z"/>
@@ -1606,49 +1845,30 @@
                     <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
                 </svg>
             </a>
-            <a href="https://pinterest.com/sticktogetherkit" class="pinterest" title="Síguenos en Pinterest" aria-label="Pinterest">
-                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/>
-                </svg>
-            </a>
         </div>
         <div class="footer-content">
+            <p style="margin-bottom: 0.5rem;">
+                Compra en <a href="https://www.tiktok.com/@sticktogetherkit" target="_blank" rel="nofollow noopener">nuestra tienda de TikTok Shop</a>
+                · Escríbenos a <a href="mailto:sticktogetherkit@gmail.com">sticktogetherkit@gmail.com</a>
+            </p>
             <p>Made and powered by <a href="https://lukitun.xyz/?utm_source=sticktogetherkit&utm_medium=footer&utm_campaign=footer-link" target="_blank" rel="noopener">Lukitun</a></p>
         </div>
     </footer>
 
     <script>
-        // Configurar Stripe
-        const stripe = Stripe('pk_live_51RmGOzIu6qPP0HtuazeoPRVapvYmROFAczx5j5RDulHRaQYT0jWtzpd28seUdstO2jGapVSvUxrFgHnAK6eKfam900h0snDZor');
+        // ---------------------------------------------------------------
+        // La venta se hace en TikTok Shop. Para cambiar el destino de todos
+        // los botones de compra, cambia solo estas dos constantes.
+        // (enlace corto equivalente: https://vm.tiktok.com/ZN9h4JM5AHQuJ-icInH/)
+        // ---------------------------------------------------------------
+        const TIENDA_URL = 'https://www.tiktok.com/view/product/1729640505200580728';
+        const PRECIO = '17,99 €';
 
-        let currentSlide = 0;
-        let productPrice = '24,99€'; // Fallback price
-
-        // Cargar precio desde Stripe al cargar la página
-        async function loadPrice() {
-            try {
-                const response = await fetch('/.netlify/functions/get-price');
-                const data = await response.json();
-
-                if (data.formatted) {
-                    productPrice = data.formatted;
-                    document.getElementById('price-display').textContent = productPrice;
-                    document.getElementById('cta-button-text').textContent = `Quiero Mi Kit - ${productPrice}`;
-                } else {
-                    // Usar precio por defecto si hay error
-                    document.getElementById('price-display').textContent = productPrice;
-                    document.getElementById('cta-button-text').textContent = `Quiero Mi Kit - ${productPrice}`;
-                }
-            } catch (error) {
-                console.error('Error loading price:', error);
-                // Usar precio por defecto si hay error
-                document.getElementById('price-display').textContent = productPrice;
-                document.getElementById('cta-button-text').textContent = `Quiero Mi Kit - ${productPrice}`;
-            }
+        function irATienda() {
+            window.open(TIENDA_URL, '_blank', 'noopener');
         }
 
-        // Cargar precio al iniciar
-        loadPrice();
+        let currentSlide = 0;
 
         let autoPlayInterval = null;
         let touchStartX = 0;
@@ -1760,112 +1980,13 @@
         // Inicializar swipe cuando el DOM esté listo
         setupCarouselSwipe();
 
-        // Función para restaurar botones al estado original
-        function resetButtons() {
-            const button1 = document.getElementById('checkout-button');
-            const button2 = document.getElementById('checkout-button-bottom');
-
-            if (button1) {
-                button1.disabled = false;
-                button1.innerHTML = 'Conseguir Mi Kit';
-            }
-            if (button2) {
-                button2.disabled = false;
-                const ctaText = document.getElementById('cta-button-text');
-                if (ctaText) {
-                    ctaText.textContent = `Quiero Mi Kit - ${productPrice}`;
-                }
-            }
-        }
-
-        // Detectar si el usuario vuelve desde Stripe Checkout
-        let checkoutInitiated = false;
-
-        // Marcar cuando se inicia el checkout
-        function markCheckoutInitiated() {
-            checkoutInitiated = true;
-            sessionStorage.setItem('stripeCheckoutInitiated', 'true');
-        }
-
-        // Restaurar botones cuando la página se vuelve visible (usuario vuelve de Stripe)
-        document.addEventListener('visibilitychange', function() {
-            if (document.visibilityState === 'visible') {
-                // Si habíamos iniciado checkout y volvemos, redirigir a cancel
-                if (sessionStorage.getItem('stripeCheckoutInitiated') === 'true') {
-                    sessionStorage.removeItem('stripeCheckoutInitiated');
-                    window.location.href = '/cancel.html';
-                } else {
-                    resetButtons();
-                }
-            }
-        });
-
-        // También restaurar con el evento pageshow (para Safari/iOS)
-        window.addEventListener('pageshow', function(event) {
-            if (event.persisted) {
-                // Si habíamos iniciado checkout y volvemos, redirigir a cancel
-                if (sessionStorage.getItem('stripeCheckoutInitiated') === 'true') {
-                    sessionStorage.removeItem('stripeCheckoutInitiated');
-                    window.location.href = '/cancel.html';
-                } else {
-                    resetButtons();
-                }
-            }
-        });
-
-        // Función para procesar el checkout con Stripe
-        async function processCheckout() {
-            const button = event.target;
-            const errorDiv = document.getElementById('error-message');
-
-            // Deshabilitar botón y mostrar loading
-            button.disabled = true;
-            const originalText = button.innerHTML;
-            button.innerHTML = '<span class="loading"></span> Procesando...';
-            errorDiv.style.display = 'none';
-
-            try {
-                const response = await fetch('/.netlify/functions/create-checkout-session', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        priceId: 'price_1RmGe2Iu6qPP0Htur11KivWX'
-                    })
-                });
-
-                const session = await response.json();
-
-                if (session.error) {
-                    throw new Error(session.error);
-                }
-
-                // Marcar que se ha iniciado el checkout
-                markCheckoutInitiated();
-
-                // Redirigir a Stripe Checkout
-                const result = await stripe.redirectToCheckout({
-                    sessionId: session.sessionId
-                });
-
-                if (result.error) {
-                    throw new Error(result.error.message);
-                }
-            } catch (error) {
-                console.error('Error:', error);
-                errorDiv.textContent = 'Error al procesar el pago. Por favor, intenta de nuevo.';
-                errorDiv.style.display = 'block';
-                button.disabled = false;
-                button.innerHTML = originalText;
-                // Si hay error, limpiar el flag
-                sessionStorage.removeItem('stripeCheckoutInitiated');
-            }
-        }
-
         // Asignar evento a los botones de compra
-        document.getElementById('checkout-button').addEventListener('click', processCheckout);
-        document.getElementById('checkout-button-bottom').addEventListener('click', processCheckout);
+        document.getElementById('checkout-button').addEventListener('click', irATienda);
+        document.getElementById('checkout-button-bottom').addEventListener('click', irATienda);
+
+        // Mantener el precio de los botones en un único sitio
+        document.getElementById('price-display').textContent = PRECIO;
+        document.getElementById('cta-button-text').textContent = `Quiero Mi Kit - ${PRECIO}`;
 
         // Smooth scrolling
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
