@@ -61,6 +61,38 @@
     }
     </script>
 
+    <!-- Schema.org JSON-LD — Friends Pack (chaos edition) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Stick Together Chaos Edition — Juego para amigos",
+        "description": "Juego de retos con plastilina para grupos: 48 bolsitas de plastilina, 12 retos, 7 castigos, imanes y moldeadores de madera. Más de 3 horas de juego sin pantallas.",
+        "image": [
+            "https://sticktogetherkit.com/images/productos/friends-caja.webp",
+            "https://sticktogetherkit.com/images/productos/friends-mesa.webp",
+            "https://sticktogetherkit.com/images/productos/friends-nevera.webp",
+            "https://sticktogetherkit.com/images/productos/friends-pegatina.webp"
+        ],
+        "brand": {
+            "@type": "Brand",
+            "name": "Stick Together Kit"
+        },
+        "offers": {
+            "@type": "Offer",
+            "url": "https://www.tiktok.com/@sticktogetherkit",
+            "priceCurrency": "EUR",
+            "price": "29.95",
+            "priceValidUntil": "2027-12-31",
+            "availability": "https://schema.org/InStock",
+            "seller": {
+                "@type": "Organization",
+                "name": "Stick Together Kit en TikTok Shop"
+            }
+        }
+    }
+    </script>
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
     <!-- Version 2.0 - Fixed background animations -->
     <style>
@@ -1779,7 +1811,6 @@
                 <div class="carousel-wrapper kit-carousel" data-carousel>
                     <div class="carousel-container">
                         <img src="images/productos/friends-pegatina.webp" alt="Pegatina del Friends Pack: corazón azul con Stick Together chaos edition" class="product-image">
-                        <img src="images/productos/friends-proximamente.webp" alt="12 retos y 12 castigos, todavía sin desvelar" class="product-image" loading="lazy">
                         <img src="images/productos/friends-caja.webp" alt="Caja grande del Friends Pack llena de plastilina, cartas y herramientas" class="product-image" loading="lazy">
                         <img src="images/productos/friends-mesa.webp" alt="Grupo de amigos moldeando plastilina alrededor de una mesa" class="product-image" loading="lazy">
                         <img src="images/productos/friends-nevera.webp" alt="Figuras de plastilina pegadas en la nevera como imanes" class="product-image" loading="lazy">
@@ -1788,17 +1819,18 @@
                     <button class="carousel-btn next" data-next aria-label="Siguiente imagen">❯</button>
                 </div>
             <div class="kit-info">
-                <span class="kit-tag naranja">Próximamente</span>
+                <span class="kit-tag disponible">A la venta</span>
                 <h3>Friends Pack — chaos edition</h3>
                 <p class="kit-claim">La noche que van a recordar, con pruebas físicas de lo que pasó.</p>
                 <ul>
                     <li><strong>12 retos de grupo</strong>, y ninguno se parece a los de pareja</li>
-                    <li><strong>12 castigos</strong> que caen encima si la lías</li>
+                    <li><strong>7 castigos</strong> que caen encima si la lías</li>
                     <li><strong>48 bolsitas de plastilina</strong>, da para todo el grupo</li>
                     <li><strong>Imanes</strong> para que cada uno se lleve su recuerdo a la nevera</li>
                     <li>Moldeadores de madera y <strong>más de 3 horas de juego</strong>, que podéis partir en varias noches</li>
                 </ul>
-                <button class="btn btn-soon" disabled>Próximamente</button>
+                <button onclick="irATiendaChaos()" class="btn">Comprarlo por 29,95 €</button>
+                <p class="kit-nota">Envío incluido · se abre en TikTok Shop</p>
                 <p class="kit-nota">Funciona entre amigos, hermanos o compañeros de piso</p>
             </div>
         </article>
@@ -1948,7 +1980,7 @@
                     <span>+</span>
                 </div>
                 <div class="faq-answer">
-                    <p>Para eso está el Friends Pack, que llega muy pronto: la misma idea con 10 cartas de retos, antifaz y pegatinas de regalo, con el tono de una noche con amigos. Funciona igual de bien entre hermanos, compañeras de piso o el grupo de siempre.</p>
+                    <p>Para eso está el Friends Pack — chaos edition, que ya está a la venta: la misma idea en versión grupo, con 12 retos, 7 castigos y 48 bolsitas de plastilina para que dé para todos. Funciona igual de bien entre hermanos, compañeras de piso o el grupo de siempre.</p>
                 </div>
             </div>
         </div>
@@ -2001,8 +2033,18 @@
         const TIENDA_URL = 'https://www.tiktok.com/view/product/1729640505200580728';
         const PRECIO = '17,99 €';
 
+        // ⚠️ PENDIENTE: sustituir por el enlace directo de la ficha del Chaos Edition
+        // en TikTok Shop (mismo formato que TIENDA_URL, con su id de producto).
+        // Hasta entonces apunta al perfil de la tienda, que sí lleva a la ficha.
+        const TIENDA_URL_CHAOS = 'https://www.tiktok.com/@sticktogetherkit';
+        const PRECIO_CHAOS = '29,95 €';
+
         function irATienda() {
             window.open(TIENDA_URL, '_blank', 'noopener');
+        }
+
+        function irATiendaChaos() {
+            window.open(TIENDA_URL_CHAOS, '_blank', 'noopener');
         }
 
         function toggleGaleria() {
